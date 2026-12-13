@@ -1,0 +1,675 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Repàs"><title>Repàs · Test-App</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f6f6f4;color:#1c1f22;-webkit-font-smoothing:antialiased}
+.w{max-width:520px;margin:0 auto;padding:22px 18px 40px}h1{font-family:ui-serif,Georgia,serif;font-weight:500;font-size:26px;margin:6px 0 2px}.sub{color:#6a6f76;font-size:14px}
+.card{background:#fff;border:1px solid #e1e2df;padding:18px;margin-top:16px}.big{font-size:24px;font-weight:600;text-align:center;padding:26px 8px;min-height:110px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+.ans{font-size:19px;font-weight:400;color:#2f6f6a}.btn{display:block;width:100%;padding:13px;margin-top:10px;border:1px solid #c9cbc7;background:#fff;font-size:16px;cursor:pointer;color:#1c1f22;border-radius:3px;text-align:center;text-decoration:none}
+.btn.p{background:#1c1f22;color:#fff;border-color:#1c1f22}.row{display:flex;gap:10px}.row .btn{flex:1}.ok{background:#e2ece4!important;border-color:#2f6b45!important}.bad{background:#f4e4e0!important;border-color:#a33a2b!important}
+.bar{height:5px;background:#e9e9e6;margin-top:14px}.bar i{display:block;height:100%;background:#2f6f6a}.muted{color:#6a6f76;font-size:13px}input{width:100%;padding:12px;font-size:18px;border:1px solid #c9cbc7;border-radius:3px;margin-top:8px}
+.seg{display:flex;border:1px solid #c9cbc7;margin-top:12px}.seg button{flex:1;padding:9px;border:none;background:#fff;font-size:14px;cursor:pointer;color:#1c1f22}.seg button.on{background:#1c1f22;color:#fff}
+.lbl{font-size:12px;color:#6a6f76;margin-top:14px;text-transform:uppercase;letter-spacing:.06em}
+.tb{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}.lnk{background:none;border:none;font-size:15px;color:#2f6f6a;cursor:pointer;padding:6px 0}
+.spk{display:inline-flex;gap:6px;justify-content:center}.spk button{border:1px solid #c9cbc7;background:#fff;border-radius:20px;padding:4px 10px;font-size:16px;cursor:pointer}.spk.lg button{font-size:30px;padding:10px 22px}
+.tg{margin-top:14px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:#3a3f45}.tg input{width:auto;margin:0 6px 0 0;vertical-align:middle}.tg select{font-size:14px;padding:4px;max-width:220px}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}.dots i{width:8px;height:8px;border-radius:50%;background:#e1e2df}.dots i.b1{background:#d49b1c}.dots i.b2{background:#8fbfa0}.dots i.b3{background:#2f6b45}
+
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f6f6f4;color:#1c1f22;-webkit-font-smoothing:antialiased}
+.w{max-width:540px;margin:0 auto;padding:22px 18px 48px}h1{font-family:ui-serif,Georgia,serif;font-weight:500;font-size:26px;margin:6px 0 2px}.sub{color:#6a6f76;font-size:14px}
+.card{background:#fff;border:1px solid #e1e2df;padding:18px;margin-top:14px}.big{font-size:24px;font-weight:600;text-align:center;padding:22px 8px;min-height:100px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.tag{font-size:13px;font-weight:500;color:#2f6f6a;letter-spacing:.04em;text-transform:uppercase}.tr{font-size:14px;font-weight:400;color:#6a6f76}
+.btn{display:block;width:100%;padding:13px;margin-top:10px;border:1px solid #c9cbc7;background:#fff;font-size:16px;cursor:pointer;color:#1c1f22;border-radius:3px;text-align:center;text-decoration:none}
+.btn.p{background:#1c1f22;color:#fff;border-color:#1c1f22}.row{display:flex;gap:8px}.row .btn{flex:1}.ok{background:#e2ece4!important;border-color:#2f6b45!important}.bad{background:#f4e4e0!important;border-color:#a33a2b!important}
+.bar{height:5px;background:#e9e9e6;margin-top:10px}.bar i{display:block;height:100%;background:#2f6f6a}.muted{color:#6a6f76;font-size:13px}
+input[type=text]{width:100%;padding:11px;font-size:18px;border:1px solid #c9cbc7;border-radius:3px;margin-top:4px;background:#fff}
+input.okI{border-color:#2f6b45;background:#e2ece4}input.badI{border-color:#a33a2b;background:#f4e4e0}
+.fl{font-size:13px;color:#6a6f76;margin-top:12px}.seg{display:flex;border:1px solid #c9cbc7;margin-top:10px}.seg button{flex:1;padding:9px 4px;border:none;background:#fff;font-size:14px;cursor:pointer;color:#1c1f22}.seg button.on{background:#1c1f22;color:#fff}.seg.wrap{flex-wrap:wrap}.seg.wrap button{flex:1 0 33.3%;border-bottom:1px solid #e1e2df}
+.lbl{font-size:12px;color:#6a6f76;margin-top:14px;text-transform:uppercase;letter-spacing:.06em}
+.tb{display:flex;justify-content:space-between;align-items:center}.lnk{background:none;border:none;font-size:15px;color:#2f6f6a;cursor:pointer;padding:6px 0}
+.keys{display:flex;gap:6px;margin-top:8px}.keys button{flex:1;padding:9px 0;font-size:18px;border:1px solid #c9cbc7;background:#fff;border-radius:3px}
+.fb{margin-top:12px;font-size:15px}.fb .card{margin-top:0}.forms{font-size:15px;margin-top:6px;color:#1c1f22}
+.sent{font-size:19px;font-weight:500;line-height:1.5;text-align:left}.gap{display:inline-block;min-width:70px;border-bottom:2px solid #1c1f22}
+.info{font-size:14px;line-height:1.55}.info b{font-weight:600}
+.ptag{display:flex;align-items:baseline;gap:10px;margin-top:12px;padding:10px 14px;background:#1c1f22;color:#fff;border-radius:3px}.ptag b{font-size:22px}.ptag span{font-size:13px;opacity:.8}
+.trow{margin-top:12px}.tname{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2f6f6a}.tname .muted{text-transform:none;letter-spacing:0;font-weight:400}
+.irow{display:flex;align-items:center;gap:10px}.irow b{min-width:86px;font-size:17px}.irow input{flex:1}
+.tense1{margin-top:12px;display:inline-block;padding:6px 12px;background:#2f6f6a;color:#fff;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;border-radius:3px}
+#kbd{display:none;position:fixed;left:0;right:0;bottom:0;background:#d2d4da;padding:7px 3px calc(6px + env(safe-area-inset-bottom));z-index:50;user-select:none;-webkit-user-select:none;touch-action:manipulation;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
+#kbd .kr{display:flex;justify-content:center;gap:6px;margin:0 auto 11px;max-width:430px}#kbd .kr:last-child{margin-bottom:0}
+.kk{position:relative;flex:0 0 calc((100% - 54px) / 10);height:42px;border:none;border-radius:5px;background:#fff;box-shadow:0 1px 0 #898a8d;font-size:22.5px;font-weight:400;color:#000;padding:0;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center}
+#kbd .ur{gap:6px;margin-bottom:9px}.kk.um{flex:1 1 0;height:38px;background:#f6f6f8;box-shadow:0 1px 0 #a7a9ad;font-size:21px}
+.kk.fn{background:#acb1bc;flex:0 0 calc((100% - 54px) / 10 * 1.32)}.r3 .gp{flex:1 1 0}
+.r4 .spc{flex:1 1 0;font-size:16px;color:#000}.r4 .go{flex:0 0 calc((100% - 54px) / 10 * 2.6);background:#0a84ff;color:#fff;font-size:14px}
+#kbd.up .kk.l{text-transform:uppercase}#kbd.up .sh{background:#fff}
+.kk.pr{background:#acb1bc}.kk.fn.pr{background:#fff}.kk.go.pr{background:#0a6fd6}
+.kpv{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:6px;min-width:46px;height:54px;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.25);font-size:32px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.hd{border-bottom:1px solid #e9e9e6;padding:2px 0}.hd:last-child{border-bottom:none}.hd summary{cursor:pointer;padding:9px 0;font-weight:600;list-style:none}.hd summary::-webkit-details-marker{display:none}.hd summary::after{content:' ▾';color:#6a6f76;font-weight:400}.hd[open] summary::after{content:' ▴'}.hd div{padding:0 0 10px;font-size:14px;line-height:1.55}.hlp{padding:6px 16px}
+#hov{position:fixed;inset:0;background:rgba(28,31,34,.35);z-index:80;overflow-y:auto;-webkit-overflow-scrolling:touch}.hovb{background:#f6f6f4;max-width:540px;margin:0 auto;min-height:100%;padding:18px 18px 40px}
+.tline{margin-top:12px}.tline .tense1{margin-top:0}.trow .tline{margin-bottom:6px}
+.hovh{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f6f6f4;padding:12px 0;margin:-18px 0 6px;border-bottom:1px solid #e1e2df}.hovh b{font-size:17px}.hback{background:#1c1f22;color:#fff;border:none;border-radius:22px;padding:11px 18px;font-size:16px;cursor:pointer}.hx{width:44px;height:44px;border-radius:50%;border:1px solid #c9cbc7;background:#fff;font-size:20px;cursor:pointer;color:#1c1f22}
+.home{margin-top:10px;background:#fff;border:1px solid #e1e2df;padding:2px 16px}
+
+.tile{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e1e2df;border-radius:4px;padding:22px 20px;margin-top:14px;cursor:pointer;font:inherit;color:#1c1f22}
+.tile b{display:block;font-family:ui-serif,Georgia,serif;font-weight:500;font-size:24px}.tile span{display:block;color:#6a6f76;font-size:14px;margin-top:4px}.tile:active{background:#f1f1ee}
+#hint{margin-top:18px}.hd.home{border-bottom:1px solid #e1e2df!important}
+/* ---- Kinder-Modus ---- */
+body.kids{background:#fff6ec;font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body.kids .w{max-width:520px;padding:16px 16px 40px}
+.kh{display:flex;flex-direction:column;align-items:center;text-align:center}
+.kh h1{font-family:inherit;font-weight:800;font-size:34px;margin:4px 0 0;color:#5a2a12}
+.ksub{font-size:18px;color:#8a5a3c;margin-top:4px}
+.kpanda{width:130px;height:120px}.kpanda.sm{width:84px;height:78px}
+.kpanda.bob{animation:kbob 1.6s ease-in-out infinite}
+@keyframes kbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.kplay{display:block;width:100%;margin-top:18px;padding:22px;border:none;border-radius:22px;background:#ef6c2f;color:#fff;font:inherit;font-size:30px;font-weight:800;box-shadow:0 6px 0 #c2501b;cursor:pointer}
+.kplay:active{transform:translateY(4px);box-shadow:0 2px 0 #c2501b}
+.kplay.alt{background:#fff;color:#5a2a12;box-shadow:0 6px 0 #e5cdb8;border:2px solid #f0dcc8;font-size:24px;padding:16px}
+.kalb{margin-top:22px;background:#fff;border-radius:20px;padding:16px;border:2px solid #f3e2d2}
+.kalb h2{margin:0 0 10px;font-size:19px;color:#5a2a12;display:flex;justify-content:space-between;align-items:baseline}
+.kalb h2 span{font-size:15px;color:#a07a60;font-weight:600}
+.kgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.kst{aspect-ratio:1;border-radius:14px;background:#fbefe3;display:flex;align-items:center;justify-content:center;font-size:30px}
+.kst.e{background:#f6ebe1;color:#e3cdb9;font-size:18px}
+.ktop{display:flex;justify-content:space-between;align-items:center}
+.khome{background:none;border:none;font:inherit;font-size:18px;color:#8a5a3c;padding:8px 0;cursor:pointer}
+.kdots{display:flex;gap:8px}.kdots i{width:16px;height:16px;border-radius:50%;background:#f0dcc8}.kdots i.d{background:#ef6c2f}
+.kq{margin-top:14px;background:#fff;border-radius:24px;border:3px solid #f3e2d2;padding:22px 14px;text-align:center;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.kq .ask{font-size:17px;color:#a07a60;font-weight:700}
+.kq .wd{font-size:38px;font-weight:800;color:#2d1a0e;line-height:1.15}
+.kq .em{font-size:56px;line-height:1}
+.kq .sp{border:none;background:#fff1e4;border-radius:50%;width:52px;height:52px;font-size:26px;cursor:pointer}
+.kopt{display:block;width:100%;margin-top:12px;padding:18px 12px;border-radius:18px;border:3px solid #f0dcc8;background:#fff;font:inherit;font-size:24px;font-weight:700;color:#2d1a0e;cursor:pointer;box-shadow:0 4px 0 #f0dcc8}
+.kopt.ok{background:#dff3e2;border-color:#3d9a57;box-shadow:0 4px 0 #3d9a57}
+.kopt.no{background:#fde4dc;border-color:#e0765a;box-shadow:0 4px 0 #e0765a}
+.kmsg{margin-top:14px;text-align:center;font-size:22px;font-weight:800;min-height:30px}
+.kmsg.ok{color:#2f8a4a}.kmsg.no{color:#b5532f}
+.kstars{font-size:56px;letter-spacing:6px;margin:6px 0}
+.knew{margin-top:10px;font-size:19px;color:#5a2a12;font-weight:700}
+.kbig{font-size:96px;line-height:1.1;animation:kpop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes kpop{0%{transform:scale(0) rotate(-30deg)}100%{transform:scale(1) rotate(0)}}
+.kpar{margin-top:26px;background:#fff;border-radius:16px;padding:12px 14px;border:1px dashed #e5cdb8;font-size:14px;color:#6a5040}
+.kpar summary{cursor:pointer;font-weight:700}
+.kpar textarea{width:100%;margin-top:8px;font-size:13px;padding:8px;border:1px solid #eadbcc;border-radius:8px;min-height:110px}
+.kpar .btn{border-radius:10px}
+.kconf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:90}
+.kconf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:kfall linear forwards}
+@keyframes kfall{to{transform:translateY(110vh) rotate(720deg)}}
+.kslots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.kslot{width:38px;height:52px;border-bottom:4px solid #e5cdb8;font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center;color:#2d1a0e}
+.kslots.sm .kslot{width:28px;font-size:26px}.kslot.f{cursor:pointer}
+.kslots.ok .kslot{color:#2f8a4a;border-color:#3d9a57}.kslots.no .kslot{color:#b5532f;border-color:#e0765a}
+.ktiles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.ktile{width:54px;height:58px;border-radius:14px;border:3px solid #f0dcc8;background:#fff;font:inherit;font-size:30px;font-weight:800;box-shadow:0 4px 0 #f0dcc8;cursor:pointer;color:#2d1a0e}
+.ktile.u{visibility:hidden}
+.kpairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.kp{padding:12px 6px;border-radius:16px;border:3px solid #f0dcc8;background:#fff;font:inherit;font-size:22px;font-weight:700;color:#2d1a0e;box-shadow:0 4px 0 #f0dcc8;cursor:pointer;min-height:66px}
+.kp.em{font-size:38px}.kp.sel{border-color:#ef6c2f;background:#fff1e4}
+.kp.ok{background:#dff3e2;border-color:#3d9a57;box-shadow:0 4px 0 #3d9a57;opacity:.75}.kp.no{background:#fde4dc;border-color:#e0765a}
+
+.xsel{display:block;width:100%;max-width:none;font-size:16px;padding:10px 12px;border:1px solid #e1e2df;border-radius:3px;background:#fff;margin-bottom:6px;font-family:inherit}
+.why{margin-top:10px;padding:10px 12px;background:#fff8e6;border-left:3px solid #e0b040;font-size:14px;line-height:1.45;color:#1c1f22;text-align:left}
+.why .lnk{font-size:14px;padding:0;margin-left:4px}
+.xsit{font-size:18px;line-height:1.45;margin-top:8px;text-align:left}
+.btn.xo{text-align:left;line-height:1.4}
+.xline{min-height:52px;margin-top:12px;padding:8px;border:1px dashed #c9cbc7;border-radius:3px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.xline.okl{border:2px solid #2f8a4f;background:#eef8f1}.xline.badl{border:2px solid #c0392b;background:#fdf0ee}
+.xtiles{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:44px}
+.xt{font:inherit;font-size:16px;padding:8px 11px;border:1px solid #c9cbc7;background:#fff;border-radius:3px;cursor:pointer;color:#1c1f22}
+.xt.on{background:#1c1f22;color:#fff;border-color:#1c1f22}
+.xgap{font-size:18px;line-height:1.6;text-align:left;margin-top:10px}
+.xfull{font-size:16px;line-height:1.45;margin-top:6px;text-align:left}
+.card.saved{background:#eef8f1;border-left:3px solid #2f8a4f;color:#1c1f22;font-size:15px;margin-top:14px}
+</style></head><body><div class="w"><div id="home" hidden></div><div id="appV" hidden></div><div id="appB" hidden></div><div id="appK" hidden></div><div id="appX" hidden></div><div id="hint" hidden></div></div><script>var DATA={"id":"82bs9lrn","name":"Test-App","teacher":"Franz","lang":"es","kbd":true,"src":"en","V":{"id":"82bs9lrn","name":"Test-App","teacher":"Franz","phone":"","lang":"es","date":"13.12.2026","src":"en","accent":"uk","tts":false,"words":[{"t":"to break the ice","m":"romper el hielo","dm":["romper el hilo","correr el hielo","rozar el hielo"],"dt":["to brake the ice","to break the dice","to bring the ice"]},{"t":"artificial","m":"artificial","dm":["artificioso","artesanal","superficial"],"dt":["superficial","beneficial","artifact"]},{"t":"home","m":"casa","dm":["cosa","caza","hombre"],"dt":["hole","hope","hose"]},{"t":"next","m":"siguiente","dm":["seguido","sigiloso","nexo"],"dt":["nest","text","neck"]},{"t":"Monday","m":"lunes","dm":["lunar","martes","mundo"],"dt":["money","Sunday","monkey"]},{"t":"blue","m":"azul","dm":["azulejo","blanco","azúcar"],"dt":["glue","blew","clue"]},{"t":"car crash","m":"accidente de coche","dm":["coche de carreras","crisis del coche","caja del coche"],"dt":["car wash","car crush","cart crash"]},{"t":"how are you today?","m":"¿cómo estás hoy?","dm":["¿cómo eres hoy?","¿dónde estás hoy?","¿cómo estabas ayer?"],"dt":["how old are you today?","who are you today?","how were you today?"]}]},"B":{"id":"82bs9lrn","name":"Test-App","teacher":"Franz","lang":"es","src":"en","lvl":"B1","verbs":[{"i":"be","p":"is","t":"was / were","f":"been","l":"A1","k":"s","es":"ser, estar","ca":"ser, estar"},{"i":"have","p":"has","t":"had","f":"had","l":"A1","k":"s","es":"tener, haber","ca":"tenir, haver"},{"i":"do","p":"does","t":"did","f":"done","l":"A1","k":"s","es":"hacer","ca":"fer"},{"i":"go","p":"goes","t":"went","f":"gone","l":"A1","k":"s","es":"ir","ca":"anar"},{"i":"come","p":"comes","t":"came","f":"come","l":"A1","k":"s","es":"venir","ca":"venir"},{"i":"get","p":"gets","t":"got","f":"got / gotten","l":"A1","k":"s","es":"conseguir, llegar","ca":"aconseguir, arribar"},{"i":"make","p":"makes","t":"made","f":"made","l":"A1","k":"s","es":"hacer, fabricar","ca":"fer, fabricar"},{"i":"say","p":"says","t":"said","f":"said","l":"A1","k":"s","es":"decir","ca":"dir"},{"i":"see","p":"sees","t":"saw","f":"seen","l":"A1","k":"s","es":"ver","ca":"veure"},{"i":"know","p":"knows","t":"knew","f":"known","l":"A1","k":"s","es":"saber, conocer","ca":"saber, conèixer"},{"i":"take","p":"takes","t":"took","f":"taken","l":"A1","k":"s","es":"tomar, coger","ca":"prendre, agafar"},{"i":"give","p":"gives","t":"gave","f":"given","l":"A1","k":"s","es":"dar","ca":"donar"},{"i":"eat","p":"eats","t":"ate","f":"eaten","l":"A1","k":"s","es":"comer","ca":"menjar"},{"i":"drink","p":"drinks","t":"drank","f":"drunk","l":"A1","k":"s","es":"beber","ca":"beure"},{"i":"buy","p":"buys","t":"bought","f":"bought","l":"A1","k":"s","es":"comprar","ca":"comprar"},{"i":"read","p":"reads","t":"read","f":"read","l":"A1","k":"s","es":"leer","ca":"llegir"},{"i":"write","p":"writes","t":"wrote","f":"written","l":"A1","k":"s","es":"escribir","ca":"escriure"},{"i":"speak","p":"speaks","t":"spoke","f":"spoken","l":"A1","k":"s","es":"hablar","ca":"parlar"},{"i":"sleep","p":"sleeps","t":"slept","f":"slept","l":"A1","k":"s","es":"dormir","ca":"dormir"},{"i":"swim","p":"swims","t":"swam","f":"swum","l":"A1","k":"s","es":"nadar","ca":"nedar"},{"i":"sing","p":"sings","t":"sang","f":"sung","l":"A1","k":"s","es":"cantar","ca":"cantar"},{"i":"run","p":"runs","t":"ran","f":"run","l":"A1","k":"s","es":"correr","ca":"córrer"},{"i":"sit","p":"sits","t":"sat","f":"sat","l":"A1","k":"s","es":"sentarse, estar sentado","ca":"seure, estar assegut"},{"i":"stand","p":"stands","t":"stood","f":"stood","l":"A1","k":"s","es":"estar de pie","ca":"estar dret"},{"i":"think","p":"thinks","t":"thought","f":"thought","l":"A1","k":"s","es":"pensar","ca":"pensar"},{"i":"find","p":"finds","t":"found","f":"found","l":"A1","k":"s","es":"encontrar","ca":"trobar"},{"i":"tell","p":"tells","t":"told","f":"told","l":"A1","k":"s","es":"contar, decir","ca":"explicar, dir"},{"i":"leave","p":"leaves","t":"left","f":"left","l":"A1","k":"s","es":"irse, dejar","ca":"marxar, deixar"},{"i":"meet","p":"meets","t":"met","f":"met","l":"A1","k":"s","es":"conocer, quedar con","ca":"conèixer, quedar amb"},{"i":"pay","p":"pays","t":"paid","f":"paid","l":"A1","k":"s","es":"pagar","ca":"pagar"},{"i":"put","p":"puts","t":"put","f":"put","l":"A1","k":"s","es":"poner","ca":"posar"},{"i":"sell","p":"sells","t":"sold","f":"sold","l":"A1","k":"s","es":"vender","ca":"vendre"},{"i":"send","p":"sends","t":"sent","f":"sent","l":"A1","k":"s","es":"enviar","ca":"enviar"},{"i":"wear","p":"wears","t":"wore","f":"worn","l":"A1","k":"s","es":"llevar puesto","ca":"portar posat"},{"i":"begin","p":"begins","t":"began","f":"begun","l":"A2","k":"s","es":"empezar","ca":"començar"},{"i":"bring","p":"brings","t":"brought","f":"brought","l":"A2","k":"s","es":"traer","ca":"portar"},{"i":"build","p":"builds","t":"built","f":"built","l":"A2","k":"s","es":"construir","ca":"construir"},{"i":"catch","p":"catches","t":"caught","f":"caught","l":"A2","k":"s","es":"atrapar, coger","ca":"atrapar, agafar"},{"i":"choose","p":"chooses","t":"chose","f":"chosen","l":"A2","k":"s","es":"elegir","ca":"triar"},{"i":"cost","p":"costs","t":"cost","f":"cost","l":"A2","k":"s","es":"costar","ca":"costar"},{"i":"cut","p":"cuts","t":"cut","f":"cut","l":"A2","k":"s","es":"cortar","ca":"tallar"},{"i":"drive","p":"drives","t":"drove","f":"driven","l":"A2","k":"s","es":"conducir","ca":"conduir"},{"i":"fall","p":"falls","t":"fell","f":"fallen","l":"A2","k":"s","es":"caer","ca":"caure"},{"i":"feel","p":"feels","t":"felt","f":"felt","l":"A2","k":"s","es":"sentir(se)","ca":"sentir(-se)"},{"i":"fly","p":"flies","t":"flew","f":"flown","l":"A2","k":"s","es":"volar","ca":"volar"},{"i":"forget","p":"forgets","t":"forgot","f":"forgotten","l":"A2","k":"s","es":"olvidar","ca":"oblidar"},{"i":"grow","p":"grows","t":"grew","f":"grown","l":"A2","k":"s","es":"crecer, cultivar","ca":"créixer, conrear"},{"i":"hear","p":"hears","t":"heard","f":"heard","l":"A2","k":"s","es":"oír","ca":"sentir"},{"i":"keep","p":"keeps","t":"kept","f":"kept","l":"A2","k":"s","es":"guardar, mantener","ca":"guardar, mantenir"},{"i":"lose","p":"loses","t":"lost","f":"lost","l":"A2","k":"s","es":"perder","ca":"perdre"},{"i":"mean","p":"means","t":"meant","f":"meant","l":"A2","k":"s","es":"significar, querer decir","ca":"significar, voler dir"},{"i":"ride","p":"rides","t":"rode","f":"ridden","l":"A2","k":"s","es":"montar (en bici, a caballo)","ca":"anar (en bici, a cavall)"},{"i":"ring","p":"rings","t":"rang","f":"rung","l":"A2","k":"s","es":"sonar, llamar","ca":"sonar, trucar"},{"i":"show","p":"shows","t":"showed","f":"shown","l":"A2","k":"s","es":"mostrar","ca":"mostrar"},{"i":"spend","p":"spends","t":"spent","f":"spent","l":"A2","k":"s","es":"gastar, pasar (tiempo)","ca":"gastar, passar (temps)"},{"i":"teach","p":"teaches","t":"taught","f":"taught","l":"A2","k":"s","es":"enseñar","ca":"ensenyar"},{"i":"understand","p":"understands","t":"understood","f":"understood","l":"A2","k":"s","es":"entender","ca":"entendre"},{"i":"wake","p":"wakes","t":"woke","f":"woken","l":"A2","k":"s","es":"despertarse","ca":"despertar-se"},{"i":"win","p":"wins","t":"won","f":"won","l":"A2","k":"s","es":"ganar","ca":"guanyar"},{"i":"become","p":"becomes","t":"became","f":"become","l":"B1","k":"s","es":"llegar a ser, volverse","ca":"esdevenir, tornar-se"},{"i":"bite","p":"bites","t":"bit","f":"bitten","l":"B1","k":"s","es":"morder","ca":"mossegar"},{"i":"blow","p":"blows","t":"blew","f":"blown","l":"B1","k":"s","es":"soplar","ca":"bufar"},{"i":"break","p":"breaks","t":"broke","f":"broken","l":"B1","k":"s","es":"romper","ca":"trencar"},{"i":"draw","p":"draws","t":"drew","f":"drawn","l":"B1","k":"s","es":"dibujar","ca":"dibuixar"},{"i":"fight","p":"fights","t":"fought","f":"fought","l":"B1","k":"s","es":"luchar, pelear","ca":"lluitar, barallar-se"},{"i":"forgive","p":"forgives","t":"forgave","f":"forgiven","l":"B1","k":"s","es":"perdonar","ca":"perdonar"},{"i":"freeze","p":"freezes","t":"froze","f":"frozen","l":"B1","k":"s","es":"congelar(se)","ca":"congelar(-se)"},{"i":"hang","p":"hangs","t":"hung","f":"hung","l":"B1","k":"s","es":"colgar","ca":"penjar"},{"i":"hide","p":"hides","t":"hid","f":"hidden","l":"B1","k":"s","es":"esconder(se)","ca":"amagar(-se)"},{"i":"hit","p":"hits","t":"hit","f":"hit","l":"B1","k":"s","es":"golpear","ca":"colpejar"},{"i":"hold","p":"holds","t":"held","f":"held","l":"B1","k":"s","es":"sostener, celebrar","ca":"sostenir, celebrar"},{"i":"hurt","p":"hurts","t":"hurt","f":"hurt","l":"B1","k":"s","es":"hacer daño, doler","ca":"fer mal"},{"i":"lead","p":"leads","t":"led","f":"led","l":"B1","k":"s","es":"dirigir, llevar","ca":"dirigir, portar"},{"i":"lend","p":"lends","t":"lent","f":"lent","l":"B1","k":"s","es":"prestar","ca":"deixar"},{"i":"let","p":"lets","t":"let","f":"let","l":"B1","k":"s","es":"dejar, permitir","ca":"deixar, permetre"},{"i":"lie","p":"lies","t":"lay","f":"lain","l":"B1","k":"s","es":"estar tumbado","ca":"estar estirat"},{"i":"light","p":"lights","t":"lit","f":"lit","l":"B1","k":"s","es":"encender","ca":"encendre"},{"i":"rise","p":"rises","t":"rose","f":"risen","l":"B1","k":"s","es":"subir, levantarse","ca":"pujar, aixecar-se"},{"i":"set","p":"sets","t":"set","f":"set","l":"B1","k":"s","es":"poner, fijar","ca":"posar, fixar"},{"i":"shake","p":"shakes","t":"shook","f":"shaken","l":"B1","k":"s","es":"agitar, temblar","ca":"sacsejar, tremolar"},{"i":"shine","p":"shines","t":"shone","f":"shone","l":"B1","k":"s","es":"brillar","ca":"brillar"},{"i":"shoot","p":"shoots","t":"shot","f":"shot","l":"B1","k":"s","es":"disparar","ca":"disparar"},{"i":"shut","p":"shuts","t":"shut","f":"shut","l":"B1","k":"s","es":"cerrar","ca":"tancar"},{"i":"sink","p":"sinks","t":"sank","f":"sunk","l":"B1","k":"s","es":"hundirse","ca":"enfonsar-se"},{"i":"steal","p":"steals","t":"stole","f":"stolen","l":"B1","k":"s","es":"robar","ca":"robar"},{"i":"stick","p":"sticks","t":"stuck","f":"stuck","l":"B1","k":"s","es":"pegar","ca":"enganxar"},{"i":"throw","p":"throws","t":"threw","f":"thrown","l":"B1","k":"s","es":"lanzar, tirar","ca":"llançar, llençar"},{"i":"bend","p":"bends","t":"bent","f":"bent","l":"B2","k":"s","es":"doblar","ca":"doblegar"},{"i":"bet","p":"bets","t":"bet","f":"bet","l":"B2","k":"s","es":"apostar","ca":"apostar"},{"i":"bind","p":"binds","t":"bound","f":"bound","l":"B2","k":"s","es":"atar","ca":"lligar"},{"i":"breed","p":"breeds","t":"bred","f":"bred","l":"B2","k":"s","es":"criar","ca":"criar"},{"i":"deal","p":"deals","t":"dealt","f":"dealt","l":"B2","k":"s","es":"tratar, repartir","ca":"tractar, repartir"},{"i":"dig","p":"digs","t":"dug","f":"dug","l":"B2","k":"s","es":"cavar","ca":"cavar"},{"i":"feed","p":"feeds","t":"fed","f":"fed","l":"B2","k":"s","es":"alimentar","ca":"alimentar"},{"i":"flee","p":"flees","t":"fled","f":"fled","l":"B2","k":"s","es":"huir","ca":"fugir"},{"i":"forbid","p":"forbids","t":"forbade","f":"forbidden","l":"B2","k":"s","es":"prohibir","ca":"prohibir"},{"i":"lay","p":"lays","t":"laid","f":"laid","l":"B2","k":"s","es":"poner, colocar","ca":"posar, col·locar"},{"i":"quit","p":"quits","t":"quit","f":"quit","l":"B2","k":"s","es":"dejar, abandonar","ca":"deixar, abandonar"},{"i":"seek","p":"seeks","t":"sought","f":"sought","l":"B2","k":"s","es":"buscar","ca":"cercar"},{"i":"shrink","p":"shrinks","t":"shrank","f":"shrunk","l":"B2","k":"s","es":"encoger(se)","ca":"encongir(-se)"},{"i":"slide","p":"slides","t":"slid","f":"slid","l":"B2","k":"s","es":"deslizarse","ca":"lliscar"},{"i":"spin","p":"spins","t":"spun","f":"spun","l":"B2","k":"s","es":"girar","ca":"girar"},{"i":"split","p":"splits","t":"split","f":"split","l":"B2","k":"s","es":"dividir, separarse","ca":"dividir, separar-se"},{"i":"spread","p":"spreads","t":"spread","f":"spread","l":"B2","k":"s","es":"extender, propagar","ca":"estendre, propagar"},{"i":"strike","p":"strikes","t":"struck","f":"struck","l":"B2","k":"s","es":"golpear, hacer huelga","ca":"colpejar, fer vaga"},{"i":"swear","p":"swears","t":"swore","f":"sworn","l":"B2","k":"s","es":"jurar, decir palabrotas","ca":"jurar, dir paraulotes"},{"i":"swing","p":"swings","t":"swung","f":"swung","l":"B2","k":"s","es":"balancear(se)","ca":"gronxar(-se)"},{"i":"tear","p":"tears","t":"tore","f":"torn","l":"B2","k":"s","es":"romper, rasgar","ca":"esquinçar"},{"i":"upset","p":"upsets","t":"upset","f":"upset","l":"B2","k":"s","es":"disgustar","ca":"disgustar"},{"i":"withdraw","p":"withdraws","t":"withdrew","f":"withdrawn","l":"B2","k":"s","es":"retirar","ca":"retirar"},{"i":"arise","p":"arises","t":"arose","f":"arisen","l":"C1","k":"s","es":"surgir","ca":"sorgir"},{"i":"bear","p":"bears","t":"bore","f":"borne","l":"C1","k":"s","es":"soportar","ca":"suportar"},{"i":"bid","p":"bids","t":"bid","f":"bid","l":"C1","k":"s","es":"pujar (en subasta)","ca":"licitar"},{"i":"cling","p":"clings","t":"clung","f":"clung","l":"C1","k":"s","es":"aferrarse","ca":"aferrar-se"},{"i":"creep","p":"creeps","t":"crept","f":"crept","l":"C1","k":"s","es":"arrastrarse, andar sigilosamente","ca":"arrossegar-se, caminar sigil·losament"},{"i":"forsake","p":"forsakes","t":"forsook","f":"forsaken","l":"C1","k":"s","es":"abandonar","ca":"abandonar"},{"i":"grind","p":"grinds","t":"ground","f":"ground","l":"C1","k":"s","es":"moler","ca":"moldre"},{"i":"mislead","p":"misleads","t":"misled","f":"misled","l":"C1","k":"s","es":"engañar, inducir a error","ca":"enganyar, induir a error"},{"i":"overcome","p":"overcomes","t":"overcame","f":"overcome","l":"C1","k":"s","es":"superar","ca":"superar"},{"i":"sew","p":"sews","t":"sewed","f":"sewn","l":"C1","k":"s","es":"coser","ca":"cosir"},{"i":"sow","p":"sows","t":"sowed","f":"sown","l":"C1","k":"s","es":"sembrar","ca":"sembrar"},{"i":"sting","p":"stings","t":"stung","f":"stung","l":"C1","k":"s","es":"picar","ca":"picar"},{"i":"stride","p":"strides","t":"strode","f":"stridden","l":"C1","k":"s","es":"caminar a zancadas","ca":"caminar a grans passes"},{"i":"strive","p":"strives","t":"strove","f":"striven","l":"C1","k":"s","es":"esforzarse","ca":"esforçar-se"},{"i":"undertake","p":"undertakes","t":"undertook","f":"undertaken","l":"C1","k":"s","es":"emprender","ca":"emprendre"},{"i":"weep","p":"weeps","t":"wept","f":"wept","l":"C1","k":"s","es":"llorar","ca":"plorar"},{"i":"wind","p":"winds","t":"wound","f":"wound","l":"C1","k":"s","es":"enrollar, dar cuerda","ca":"enrotllar, donar corda"},{"i":"learn","p":"learns","t":"learnt / learned","f":"learnt / learned","l":"A2","k":"d","es":"aprender","ca":"aprendre"},{"i":"dream","p":"dreams","t":"dreamt / dreamed","f":"dreamt / dreamed","l":"B1","k":"d","es":"soñar","ca":"somiar"},{"i":"burn","p":"burns","t":"burnt / burned","f":"burnt / burned","l":"B1","k":"d","es":"quemar","ca":"cremar"},{"i":"spell","p":"spells","t":"spelt / spelled","f":"spelt / spelled","l":"B1","k":"d","es":"deletrear","ca":"lletrejar"},{"i":"smell","p":"smells","t":"smelt / smelled","f":"smelt / smelled","l":"B1","k":"d","es":"oler","ca":"olorar, fer olor"},{"i":"spill","p":"spills","t":"spilt / spilled","f":"spilt / spilled","l":"B2","k":"d","es":"derramar","ca":"vessar"},{"i":"lean","p":"leans","t":"leant / leaned","f":"leant / leaned","l":"B2","k":"d","es":"apoyarse","ca":"recolzar-se"},{"i":"work","p":"works","t":"worked","f":"worked","l":"A1","k":"w","es":"trabajar","ca":"treballar"},{"i":"play","p":"plays","t":"played","f":"played","l":"A1","k":"w","es":"jugar, tocar","ca":"jugar, tocar"},{"i":"live","p":"lives","t":"lived","f":"lived","l":"A1","k":"w","es":"vivir","ca":"viure"},{"i":"study","p":"studies","t":"studied","f":"studied","l":"A1","k":"w","es":"estudiar","ca":"estudiar"},{"i":"watch","p":"watches","t":"watched","f":"watched","l":"A1","k":"w","es":"mirar, ver","ca":"mirar"},{"i":"listen","p":"listens","t":"listened","f":"listened","l":"A1","k":"w","es":"escuchar","ca":"escoltar"},{"i":"want","p":"wants","t":"wanted","f":"wanted","l":"A1","k":"w","es":"querer","ca":"voler"},{"i":"like","p":"likes","t":"liked","f":"liked","l":"A1","k":"w","es":"gustar","ca":"agradar"},{"i":"need","p":"needs","t":"needed","f":"needed","l":"A1","k":"w","es":"necesitar","ca":"necessitar"},{"i":"help","p":"helps","t":"helped","f":"helped","l":"A1","k":"w","es":"ayudar","ca":"ajudar"},{"i":"cook","p":"cooks","t":"cooked","f":"cooked","l":"A1","k":"w","es":"cocinar","ca":"cuinar"},{"i":"walk","p":"walks","t":"walked","f":"walked","l":"A1","k":"w","es":"caminar","ca":"caminar"},{"i":"stop","p":"stops","t":"stopped","f":"stopped","l":"A1","k":"w","es":"parar","ca":"parar"},{"i":"try","p":"tries","t":"tried","f":"tried","l":"A1","k":"w","es":"intentar, probar","ca":"intentar, provar"},{"i":"open","p":"opens","t":"opened","f":"opened","l":"A1","k":"w","es":"abrir","ca":"obrir"},{"i":"start","p":"starts","t":"started","f":"started","l":"A1","k":"w","es":"empezar","ca":"començar"},{"i":"travel","p":"travels","t":"travelled","f":"travelled","l":"A2","k":"w","es":"viajar","ca":"viatjar"},{"i":"arrive","p":"arrives","t":"arrived","f":"arrived","l":"A2","k":"w","es":"llegar","ca":"arribar"},{"i":"decide","p":"decides","t":"decided","f":"decided","l":"A2","k":"w","es":"decidir","ca":"decidir"},{"i":"plan","p":"plans","t":"planned","f":"planned","l":"A2","k":"w","es":"planear","ca":"planificar"},{"i":"carry","p":"carries","t":"carried","f":"carried","l":"A2","k":"w","es":"llevar, cargar","ca":"portar, carregar"},{"i":"enjoy","p":"enjoys","t":"enjoyed","f":"enjoyed","l":"A2","k":"w","es":"disfrutar","ca":"gaudir"},{"i":"finish","p":"finishes","t":"finished","f":"finished","l":"A2","k":"w","es":"terminar","ca":"acabar"},{"i":"happen","p":"happens","t":"happened","f":"happened","l":"A2","k":"w","es":"pasar, ocurrir","ca":"passar"},{"i":"change","p":"changes","t":"changed","f":"changed","l":"A2","k":"w","es":"cambiar","ca":"canviar"},{"i":"answer","p":"answers","t":"answered","f":"answered","l":"A2","k":"w","es":"responder","ca":"respondre"},{"i":"worry","p":"worries","t":"worried","f":"worried","l":"B1","k":"w","es":"preocuparse","ca":"preocupar-se"},{"i":"prefer","p":"prefers","t":"preferred","f":"preferred","l":"B1","k":"w","es":"preferir","ca":"preferir"},{"i":"admit","p":"admits","t":"admitted","f":"admitted","l":"B1","k":"w","es":"admitir","ca":"admetre"},{"i":"apply","p":"applies","t":"applied","f":"applied","l":"B1","k":"w","es":"solicitar, aplicar","ca":"sol·licitar, aplicar"},{"i":"rain","p":"rains","t":"rained","f":"rained","l":"A1","k":"w","es":"llover","ca":"ploure"},{"i":"call","p":"calls","t":"called","f":"called","l":"A1","k":"w","es":"llamar","ca":"trucar"}],"sents":[{"v":"go","s":"I ___ to Paris last summer.","a":"went","t":"Past Simple"},{"v":"see","s":"Have you ever ___ a ghost?","a":"seen","t":"Present Perfect"},{"v":"eat","s":"We ___ sushi yesterday.","a":"ate","t":"Past Simple"},{"v":"live","s":"They ___ here since 2019.","a":"have lived","t":"Present Perfect"},{"v":"buy","s":"She ___ a new phone last week.","a":"bought","t":"Past Simple"},{"v":"finish","s":"I haven't ___ my homework yet.","a":"finished","t":"Present Perfect"},{"v":"know","s":"How long have you ___ each other?","a":"known","t":"Present Perfect"},{"v":"lose","s":"Oh no! I ___ my keys. I can't find them anywhere.","a":"have lost","t":"Present Perfect"},{"v":"lose","s":"I ___ my keys yesterday, but I found them later.","a":"lost","t":"Past Simple"},{"v":"write","s":"Shakespeare ___ Hamlet around 1600.","a":"wrote","t":"Past Simple"},{"v":"write","s":"She has ___ three books so far.","a":"written","t":"Present Perfect"},{"v":"speak","s":"Have you ___ to your teacher about it?","a":"spoken","t":"Present Perfect"},{"v":"take","s":"It ___ us two hours to get there.","a":"took","t":"Past Simple"},{"v":"give","s":"My grandmother ___ me this ring when I was ten.","a":"gave","t":"Past Simple"},{"v":"forget","s":"Sorry, I've ___ your name.","a":"forgotten","t":"Present Perfect"},{"v":"break","s":"Who ___ the window? It was fine this morning.","a":"broke","t":"Past Simple"},{"v":"break","s":"Be careful – I've ___ my arm before.","a":"broken","t":"Present Perfect"},{"v":"drive","s":"He ___ all night to get home.","a":"drove","t":"Past Simple"},{"v":"fly","s":"We have never ___ business class.","a":"flown","t":"Present Perfect"},{"v":"begin","s":"The concert ___ at eight o'clock.","a":"began","t":"Past Simple"},{"v":"teach","s":"Who ___ you to play the guitar?","a":"taught","t":"Past Simple"},{"v":"think","s":"I ___ you were at home.","a":"thought","t":"Past Simple"},{"v":"bring","s":"Thank you for the flowers you ___ yesterday.","a":"brought","t":"Past Simple"},{"v":"catch","s":"The police ___ the thief last night.","a":"caught","t":"Past Simple"},{"v":"choose","s":"Have you ___ a university yet?","a":"chosen","t":"Present Perfect"},{"v":"fall","s":"She ___ off her bike and hurt her knee.","a":"fell","t":"Past Simple"},{"v":"feel","s":"I've never ___ so tired in my life.","a":"felt","t":"Present Perfect"},{"v":"win","s":"Spain ___ the World Cup in 2010.","a":"won","t":"Past Simple"},{"v":"grow","s":"You've ___ so much since last year!","a":"grown","t":"Present Perfect"},{"v":"steal","s":"Someone has ___ my bike!","a":"stolen","t":"Present Perfect"},{"v":"throw","s":"He ___ the ball over the fence.","a":"threw","t":"Past Simple"},{"v":"hide","s":"Where have you ___ the presents?","a":"hidden","t":"Present Perfect"},{"v":"wear","s":"She ___ a red dress to the party.","a":"wore","t":"Past Simple"},{"v":"study","s":"I ___ for three hours last night.","a":"studied","t":"Past Simple"},{"v":"stop","s":"The rain ___ at about six.","a":"stopped","t":"Past Simple"},{"v":"travel","s":"They have ___ all over the world.","a":"travelled","t":"Present Perfect"},{"v":"go","s":"When we arrived at the station, the train ___.","a":"had gone","t":"Past Perfect"},{"v":"eat","s":"I wasn't hungry because I ___ already.","a":"had eaten","t":"Past Perfect"},{"v":"start","s":"When we got to the cinema, the film ___.","a":"had started","t":"Past Perfect"},{"v":"see","s":"I recognised him because I ___ him before.","a":"had seen","t":"Past Perfect"},{"v":"forget","s":"She was upset because he ___ her birthday.","a":"had forgotten","t":"Past Perfect"},{"v":"finish","s":"After I ___ my exams, I went on holiday.","a":"had finished","t":"Past Perfect"},{"v":"leave","s":"By the time I called, she ___.","a":"had left","t":"Past Perfect"},{"v":"help","s":"Don't worry, I ___ you with your homework.","a":"will help","t":"Future (will)"},{"v":"rain","s":"Take an umbrella – I think it ___.","a":"will rain","t":"Future (will)"},{"v":"be","s":"I'm sure you ___ fine in the exam.","a":"will be","t":"Future (will)"},{"v":"call","s":"I promise I ___ you tomorrow.","a":"will call","t":"Future (will)"},{"v":"finish","s":"By Friday, I ___ the project.","a":"will have finished","t":"Future Perfect"},{"v":"leave","s":"By the time you arrive, we ___.","a":"will have left","t":"Future Perfect"},{"v":"read","s":"By the end of the year, she ___ fifty books.","a":"will have read","t":"Future Perfect"},{"v":"go","s":"My brother ___ to school by bus every day.","a":"goes","t":"Present Simple"},{"v":"watch","s":"She ___ TV every evening.","a":"watches","t":"Present Simple"},{"v":"study","s":"He ___ medicine at university.","a":"studies","t":"Present Simple"},{"v":"have","s":"My sister ___ two cats.","a":"has","t":"Present Simple"}]},"sync":{"url":"https://nhbwbejrhcvulramhwbx.supabase.co","key":"sb_publishable_DxLhjH-rknoLHJ6wNnmHew_0y-fHNXo","sid":"8q9tmyxf4te7w99t38e5y95s5nsp26q8","id":"82bs9lrn"}};
+var SYNC=(function(){var C=DATA.sync||{};var on=!!(C.url&&C.key&&C.sid&&String(C.sid).length>=20&&C.id&&window.fetch);var id=String(C.id||'');
+ var LS=window.localStorage,orig=Storage.prototype.setItem,META='repas-sync-'+id,QK='repas-q-'+id,DK='repas-dirty-'+id,applying=false,tmr=null,busy=false;
+ function mine(k){return k.indexOf('repas-')===0&&k!==META&&k!==QK&&k!==DK&&(k.slice(-id.length-1)==='-'+id||k.slice(-id.length-6)==='-'+id+'-pref')}
+ function g(k){try{return LS.getItem(k)}catch(e){return null}}
+ function s(k,v){try{orig.call(LS,k,v)}catch(e){}}
+ function keys(){var o={};try{for(var i=0;i<LS.length;i++){var k=LS.key(i);if(mine(k))o[k]=LS.getItem(k)}}catch(e){}return o}
+ function hdr(){var h={'apikey':C.key,'Content-Type':'application/json'};if(!/^sb_/.test(C.key))h.Authorization='Bearer '+C.key;return h}
+ function rpc(fn,args,ms){var ctl=window.AbortController?new AbortController():null;var t=ctl&&ms?setTimeout(function(){ctl.abort()},ms):null;
+  return fetch(String(C.url).replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:hdr(),body:JSON.stringify(args),signal:ctl?ctl.signal:undefined,keepalive:fn!=='get_state'})
+   .then(function(r){if(t)clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(x){return x?JSON.parse(x):null})}
+ function push(){if(!on||busy)return;if(g(DK)!=='1')return;busy=true;var ts=+g(META)||Date.now();
+  rpc('put_state',{p_sid:C.sid,p_data:keys(),p_ts:ts},8000).then(function(){if((+g(META)||0)===ts)s(DK,'0')}).catch(function(){}).then(function(){busy=false;if(g(DK)==='1'&&(+g(META)||0)!==ts)sched()})}
+ function sched(){if(!on)return;clearTimeout(tmr);tmr=setTimeout(push,1200)}
+ function q(){try{return JSON.parse(g(QK)||'[]')}catch(e){return []}}
+ function flush(){if(!on)return;var a=q();if(!a.length)return;var it=a[0];
+  rpc('log_round',{p_sid:C.sid,p_uid:it.u,p_msg:it.m,p_ts:it.t},8000).then(function(){var b=q().filter(function(x){return x.u!==it.u});s(QK,JSON.stringify(b));if(b.length)flush()}).catch(function(){})}
+ Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(this===LS&&!applying&&on&&mine(k)){s(META,String(Date.now()));s(DK,'1');sched()}};
+ function imp(){var h=location.hash||'';if(h.indexOf('#m=')!==0)return;try{var b=h.slice(3).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+   var o=JSON.parse(decodeURIComponent(escape(atob(b))));var n=0;for(var k in o){if(typeof o[k]==='string'&&k.indexOf('repas-')===0){s(k,o[k]);n++}}
+   if(n){s(META,String(Date.now()));s(DK,'1')}}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
+ function boot(run){imp();var go=function(){run();if(on){push();flush()}};if(!on)return go();
+  var lt=+g(META)||0;rpc('get_state',{p_sid:C.sid},3500).then(function(r){if(r&&r.data&&(+r.ts||0)>lt&&g(DK)!=='1'){applying=true;try{for(var k in r.data){if(mine(k))s(k,r.data[k])}s(META,String(r.ts))}finally{applying=false}}
+   else if(!r&&Object.keys(keys()).length){s(DK,'1')}}).catch(function(){}).then(go)}
+ function log(m){if(!on)return false;var a=q();a.push({u:Date.now().toString(36)+Math.random().toString(36).slice(2,8),m:String(m).slice(0,20000),t:Date.now()});s(QK,JSON.stringify(a.slice(-50)));flush();return true}
+ if(on){window.addEventListener('online',function(){push();flush()});document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){push();flush()}})}
+ return {on:on,boot:boot,log:log,push:push,flush:flush}})();
+</script><script type="text/plain" id="appmain">var SH={cur:null,apps:{},both:[DATA.V,DATA.B,DATA.X].filter(Boolean).length>1,lang:DATA.lang||'es'};
+SH.T={es:{home:'Inicio',hello:'Hola',voc:'Vocabulario',vocS:'palabras',verb:'Tiempos verbales',verbS:'tiempos verbales',expr:'Expresiones',exprS:'expresiones',pick:'¿Qué quieres practicar hoy?',
+  how:'Envía tu resultado a '+DATA.teacher+' por WhatsApp: toca el botón, abre el chat con '+DATA.teacher+' y pega el mensaje.',copy:'Copiar el mensaje',copied:'¡Copiado! Ahora pégalo en el chat con '+DATA.teacher,
+  homeT:'Guárdalo en la pantalla de inicio',homeB:'Así lo tienes siempre a mano como una app y no se pierde tu progreso.<br><br><b>iPhone:</b> abre el enlace en <b>Safari</b> (no dentro de WhatsApp: toca ··· o el icono de la brújula → «Abrir en Safari»). Luego toca <b>Compartir</b> ⬆︎ → <b>«Añadir a pantalla de inicio»</b>.<br><br><b>Android:</b> abre el enlace en <b>Chrome</b> (en WhatsApp: ⋮ → «Abrir en Chrome»). Luego toca <b>⋮</b> → <b>«Añadir a pantalla de inicio»</b>.<br><br>Usa siempre el icono de la pantalla de inicio para practicar.',space:'espacio'},
+ ca:{home:'Inici',hello:'Hola',voc:'Vocabulari',vocS:'paraules',verb:'Temps verbals',verbS:'temps verbals',expr:'Expressions',exprS:'expressions',pick:'Què vols practicar avui?',
+  how:'Envia el teu resultat a '+DATA.teacher+' per WhatsApp: toca el botó, obre el xat amb '+DATA.teacher+' i enganxa el missatge.',copy:'Copia el missatge',copied:'Copiat! Ara enganxa\'l al xat amb '+DATA.teacher,
+  homeT:'Desa-ho a la pantalla d\'inici',homeB:'Així el tens sempre a mà com una app i no es perd el teu progrés.<br><br><b>iPhone:</b> obre l\'enllaç a <b>Safari</b> (no dins de WhatsApp: toca ··· o la icona de la brúixola → «Obre a Safari»). Després toca <b>Comparteix</b> ⬆︎ → <b>«Afegeix a la pantalla d\'inici»</b>.<br><br><b>Android:</b> obre l\'enllaç a <b>Chrome</b> (a WhatsApp: ⋮ → «Obre a Chrome»). Després toca <b>⋮</b> → <b>«Afegeix a la pantalla d\'inici»</b>.<br><br>Fes servir sempre la icona de la pantalla d\'inici per practicar.',space:'espai'}};
+SH.t=function(k){return (SH.T[SH.lang]||SH.T.es)[k]};
+SH.done=function(msg,root){if(!SYNC.log(msg))return;var r=typeof root==='string'?document.getElementById(root):root;if(!r)return;
+ [].forEach.call(r.querySelectorAll('.card.info,#vcpb,#cpb,#xcpb,#kcpb,textarea,.kpar,[data-wa]'),function(e){e.remove()});
+ var t=(DATA.teacher||(DATA.V||DATA.B||DATA.X||DATA.K||{}).teacher||'');var d=document.createElement('div');d.className='card saved';
+ d.textContent='✓ '+(SH.lang==='ca'?'Desat. '+t+' veu el teu resultat automàticament.':'Guardado. '+t+' ve tu resultado automáticamente.');
+ var big=r.querySelector('.card.big,.kh');if(big&&big.parentNode)big.parentNode.insertBefore(d,big.nextSibling);else r.appendChild(d)};
+SH.copyT=function(){return {how:SH.t('how'),copy:SH.t('copy'),copied:SH.t('copied')}};
+SH.copy=function(msg,btn,box){var done=function(){btn.textContent='✓ '+SH.t('copied');btn.classList.add('ok')};
+ var fb=function(){box.removeAttribute('readonly');box.focus();box.select();try{box.setSelectionRange(0,99999)}catch(e){}var ok=false;try{ok=document.execCommand('copy')}catch(e){}box.setAttribute('readonly','');if(ok)done()};
+ try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg).then(done,fb);else fb()}catch(e){fb()}};
+var SR={iv:[0,1,3,7,14,30],
+ upd:function(p,good){p=p||{b:0};var b=p.b||0;if(good){b=Math.min(5,b+1);p.due=Date.now()+SR.iv[b]*864e5-72e5}else{b=0;p.due=0}p.b=b;return p},
+ shuf:function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a},
+ pick:function(items,key,n,P){n=Math.min(n,items.length);var now=Date.now();
+  var A=SR.shuf(items).map(function(it){var p=P[key(it)]||{};return {it:it,b:p.b||0,d:p.due||0,s:P[key(it)]?0:1}});
+  var nM=Math.round(n*0.2),out=[];A.filter(function(x){return x.b>=3}).slice(0,nM).forEach(function(x){out.push(x)});
+  var rest=A.filter(function(x){return out.indexOf(x)<0});
+  rest.filter(function(x){return x.d<=now}).sort(function(a,b){return (a.s-b.s)||(a.b-b.b)}).forEach(function(x){if(out.length<n)out.push(x)});
+  rest.filter(function(x){return out.indexOf(x)<0}).sort(function(a,b){return a.d-b.d}).forEach(function(x){if(out.length<n)out.push(x)});
+  return SR.shuf(out).map(function(x){return x.it})}};
+function shEsc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shIsApp(){try{return window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches}catch(e){return false}}
+var SHC={V:'appV',B:'appB',K:'appK',X:'appX'};
+function shGo(k){SH.cur=k;var h=document.getElementById('home');h.hidden=!!k;
+ Object.keys(SHC).forEach(function(x){var el=document.getElementById(SHC[x]);el.hidden=k!==x;if(k!==x)el.innerHTML=''});var ov=document.getElementById('hov');if(ov)ov.remove();
+ if(k)SH.apps[k].show();else shHome();window.scrollTo(0,0);shUpdate()}
+function shHome(){var h=document.getElementById('home');
+ h.innerHTML='<h1>'+SH.t('hello')+', '+shEsc(DATA.name)+'</h1><div class="sub">'+SH.t('pick')+'</div>'+
+  (DATA.V?'<button class="tile" data-go="V"><b>'+SH.t('voc')+'</b><span>'+(DATA.V.words.length)+' '+SH.t('vocS')+'</span></button>':'')+
+  (DATA.B?'<button class="tile" data-go="B"><b>'+SH.t('verb')+'</b><span>'+(DATA.B.src==='en'?'Present · Past · Perfect · Future':'Präsens · Präteritum · Perfekt · Futur')+'</span></button>':'')+
+  (DATA.X?'<button class="tile" data-go="X"><b>'+SH.t('expr')+'</b><span>'+(DATA.X.ph.length)+' '+SH.t('exprS')+'</span></button>':'')}
+function shUpdate(){var hint=document.getElementById('hint');var root=SH.cur?document.getElementById(SHC[SH.cur]):null;
+ var inMenu=!SH.cur||(root&&root.querySelector('[data-start],[data-xstart]')&&!root.querySelector('.tb')&&!root.querySelector('#vcpb')&&!root.querySelector('#cpb')&&!root.querySelector('#xcpb'));
+ var showHint=!shIsApp()&&((SH.both&&!SH.cur)||(!SH.both&&inMenu));
+ if(showHint&&!hint.innerHTML)hint.innerHTML='<details class="hd home"><summary>📲 '+SH.t('homeT')+'</summary><div>'+SH.t('homeB')+'</div></details>';
+ hint.hidden=!showHint;kbUpdate(root)}
+document.addEventListener('click',function(e){var g=e.target.closest('[data-go],[data-home]');if(!g)return;if(g.dataset.go)shGo(g.dataset.go);else shGo(null)});
+document.addEventListener('focusin',function(e){if(e.target.tagName==='INPUT')window._lastIn=e.target});
+/* ---- eigene Tastatur ---- */
+var KB=!!DATA.kbd,SHIFT=false;
+function kbBuild(){if($kb())return;var d=document.createElement('div');d.id='kbd';var DE=DATA.src!=='en';
+ var K=function(c,cls,lab){return '<button class="kk'+(cls?' '+cls:'')+'" data-kk="'+c+'">'+(lab||c)+'</button>'};
+ var row=function(str){return str.split('').map(function(c){return K(c,'l')}).join('')};
+ var top=DE?K('ä','um')+K('ö','um')+K('ü','um')+K('ß','um'):K("'",'um')+K('-','um');
+ d.innerHTML='<div class="kr ur">'+top+'</div><div class="kr">'+row(DE?'qwertzuiop':'qwertyuiop')+'</div><div class="kr">'+row('asdfghjkl')+'</div>'+
+  '<div class="kr r3">'+K('SH','fn sh','<svg width="22" height="20" viewBox="0 0 22 20"><path d="M11 2 2 11h5v7h8v-7h5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>')+'<span class="gp"></span>'+row(DE?'yxcvbnm':'zxcvbnm')+'<span class="gp"></span>'+K('BS','fn bs','<svg width="26" height="20" viewBox="0 0 26 20"><path d="M8 2h15a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 23 18H8L1 10z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m12 6.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>')+'</div>'+
+  '<div class="kr r4">'+K('SP','spc',SH.t('space'))+K('OK','go','↵')+'</div>';
+ document.body.appendChild(d);
+ d.addEventListener('pointerdown',function(e){var b=e.target.closest('[data-kk]');e.preventDefault();if(!b)return;b.classList.add('pr');var pv=null;
+  if(b.classList.contains('l')||b.classList.contains('um')){[].forEach.call(b.querySelectorAll('.kpv'),function(x){x.remove()});pv=document.createElement('span');pv.className='kpv';pv.textContent=(SHIFT&&b.dataset.kk.length===1&&b.dataset.kk!=='ß')?b.dataset.kk.toUpperCase():b.dataset.kk;b.appendChild(pv)}
+  setTimeout(function(){b.classList.remove('pr');if(pv)pv.remove()},110);kbKey(b.dataset.kk)})}
+function $kb(){return document.getElementById('kbd')}
+function kbTarget(){var a=document.activeElement;if(a&&a.tagName==='INPUT'&&!a.disabled&&(a.type==='text'||!a.getAttribute('type')))return a;if(window._lastIn&&document.body.contains(window._lastIn)&&!window._lastIn.disabled)return window._lastIn;var r=SH.cur?document.getElementById(SHC[SH.cur]):null;var ins=r?[].slice.call(r.querySelectorAll('input[type=text]:not([disabled]),input:not([type]):not([disabled])')):[];return ins[0]||null}
+function kbKey(k){if(k==='OK'){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));setTimeout(function(){shUpdate()},30);return}
+ if(k==='SH'){SHIFT=!SHIFT;$kb().classList.toggle('up',SHIFT);return}
+ if(SHIFT&&k.length===1&&k!=='ß'){k=k.toUpperCase();SHIFT=false;$kb().classList.remove('up')}
+ var t=kbTarget();if(!t)return;var p=t.selectionStart==null?t.value.length:t.selectionStart,q=t.selectionEnd==null?p:t.selectionEnd;
+ if(k==='BS'){if(p===q&&p>0)p--;t.value=t.value.slice(0,p)+t.value.slice(q)}else{var c=k==='SP'?' ':k;t.value=t.value.slice(0,p)+c+t.value.slice(q);p+=c.length}
+ try{t.focus();t.setSelectionRange(p,p)}catch(e){}}
+function kbUpdate(root){if(!KB)return;kbBuild();var has=!!(root&&root.querySelector('input[type=text],input:not([type])'));var d=$kb();d.style.display=has?'block':'none';
+ document.body.style.paddingBottom=has?(d.offsetHeight+12)+'px':'';
+ if(root){[].forEach.call(root.querySelectorAll('input[type=text],input:not([type])'),function(i){if(i.dataset.kbd)return;i.dataset.kbd=1;i.setAttribute('inputmode','none');i.addEventListener('paste',function(e){e.preventDefault()});i.addEventListener('drop',function(e){e.preventDefault()})});
+  [].forEach.call(root.querySelectorAll('.keys'),function(x){x.remove()})}
+ var ok=d.querySelector('.go');if(ok&&SH.cur&&SH.apps[SH.cur].ok)ok.textContent=SH.apps[SH.cur].ok()}
+
+if(DATA.V)(function(){var D=DATA.V;
+var LL={
+es:{listen:'Escuchar y escribir',back:'← Menú',autoR:'Leer en voz alta al girar',sound:'Voz',typeH:'Escucha y escribe la palabra',hardL:'Difíciles',okL:'Bien',hello:'Hola',did:'he practicado vocabulario.',res:'Resultado',title:'Vocabulario',words:'palabras',cards:'Tarjetas',mc:'Elige la respuesta',write:'Escribir',hard:'Palabras difíciles',dir1:'Inglés → significado',dir2:'Significado → inglés',show:'Mostrar respuesta',knew:'Lo sabía',again:'Otra vez',next:'Siguiente',check:'Comprobar',correct:'¡Correcto!',wrong:'Respuesta correcta:',done:'¡Terminado!',score:'Resultado',repeat:'Practicar otra vez',menu:'Menú',send:'Enviar resultado a ',hardList:'Difíciles:',learned:'aprendidas',tap:'Toca para girar',noHard:'Todavía no hay palabras difíciles. ¡Bien!',lang:'Traducción',both:'ambas',typeT:'Escribe la palabra en inglés',typeM:'Escribe el significado',msg:function(n,s,t,h){return 'Hola '+n+', he practicado vocabulario: '+s+'/'+t+'.'+(h?' Difíciles: '+h:'')}},
+ca:{listen:'Escolta i escriu',back:'← Menú',autoR:'Llegeix en veu alta en girar',sound:'Veu',typeH:'Escolta i escriu la paraula',hardL:'Difícils',okL:'Bé',hello:'Hola',did:'he practicat vocabulari.',res:'Resultat',title:'Vocabulari',words:'paraules',cards:'Targetes',mc:'Tria la resposta',write:'Escriure',hard:'Paraules difícils',dir1:'Anglès → significat',dir2:'Significat → anglès',show:'Mostra la resposta',knew:"Ho sabia",again:'Una altra vegada',next:'Següent',check:'Comprova',correct:'Correcte!',wrong:'Resposta correcta:',done:'Fet!',score:'Resultat',repeat:'Torna a practicar',menu:'Menú',send:'Envia el resultat a ',hardList:'Difícils:',learned:'apreses',tap:'Toca per girar',noHard:'Encara no hi ha paraules difícils. Molt bé!',lang:'Traducció',both:'totes dues',typeT:'Escriu la paraula en anglès',typeM:'Escriu el significat',msg:function(n,s,t,h){return 'Hola '+n+', he practicat vocabulari: '+s+'/'+t+'.'+(h?' Difícils: '+h:'')}},
+en:{listen:'Listen & type',back:'← Menu',autoR:'Read aloud when flipping',sound:'Voice',typeH:'Listen and type the word',hardL:'Difficult',okL:'Good',hello:'Hi',did:'I practised my vocabulary.',res:'Result',title:'Vocabulary',words:'words',cards:'Flashcards',mc:'Multiple choice',write:'Type it',hard:'Difficult words',dir1:'Word → meaning',dir2:'Meaning → word',show:'Show answer',knew:'I knew it',again:'Again',next:'Next',check:'Check',correct:'Correct!',wrong:'Correct answer:',done:'Done!',score:'Result',repeat:'Practise again',menu:'Menu',send:'Send result to ',hardList:'Difficult:',learned:'learned',tap:'Tap to flip',noHard:'No difficult words yet. Well done!',lang:'Translation',both:'both',typeT:'Type the English word',typeM:'Type the meaning',msg:function(n,s,t,h){return 'Hi '+n+', I practised my vocabulary: '+s+'/'+t+'.'+(h?' Difficult: '+h:'')}},
+de:{listen:'Hören & schreiben',back:'← Menü',autoR:'Beim Umdrehen vorlesen',sound:'Stimme',typeH:'Hör zu und schreib das Wort',hardL:'Schwierig',okL:'Gut',hello:'Hallo',did:'ich habe Vokabeln geübt.',res:'Ergebnis',title:'Vokabeln',words:'Wörter',cards:'Karteikarten',mc:'Auswählen',write:'Schreiben',hard:'Schwierige Wörter',dir1:'Wort → Bedeutung',dir2:'Bedeutung → Wort',show:'Antwort zeigen',knew:'Gewusst',again:'Nochmal',next:'Weiter',check:'Prüfen',correct:'Richtig!',wrong:'Richtige Antwort:',done:'Fertig!',score:'Ergebnis',repeat:'Nochmal üben',menu:'Menü',send:'Ergebnis senden an ',hardList:'Schwierig:',learned:'gelernt',tap:'Tippen zum Umdrehen',noHard:'Noch keine schwierigen Wörter. Super!',lang:'Übersetzung',both:'beide',typeT:'Schreib das Wort',typeM:'Schreib die Bedeutung',msg:function(n,s,t,h){return 'Hallo '+n+', ich habe Vokabeln geübt: '+s+'/'+t+'.'+(h?' Schwierig: '+h:'')}}};
+var K='repas-uebung-'+D.id,P={},PREF={};try{P=JSON.parse(localStorage.getItem(K)||'{}');PREF=JSON.parse(localStorage.getItem(K+'-pref')||'{}')}catch(e){}
+if(PREF.auto==null)PREF.auto=true;
+function sv(){try{localStorage.setItem(K,JSON.stringify(P));localStorage.setItem(K+'-pref',JSON.stringify(PREF))}catch(e){}}
+function split2(m){var p=(m||'').split(' / ');return {es:p.length>1?p[0].trim():(m||''),ca:p.length>1?p.slice(1).join(' / ').trim():''}}
+var W=D.words.map(function(w){var x=split2(w.m);return {t:w.t,m:w.m||'',es:x.es,ca:x.ca,dm:w.dm||[],dt:w.dt||[]}});
+var BIL=W.filter(function(w){return w.ca}).length>0;
+var lang=PREF.lang||(BIL?'es':'');var dir=PREF.dir||1;
+var SRCN={en:{es:'inglés',ca:'anglès',en:'English',de:'Englisch'},de:{es:'alemán',ca:'alemany',en:'German',de:'Deutsch'}};
+function L(){var k=D.lang;var b=LL[k]||LL.es;var n=(SRCN[D.src||'en']||SRCN.en)[k]||'';var o={};for(var x in b){var v=b[x];o[x]=typeof v==='string'?v.replace(/%S/g,n.charAt(0).toUpperCase()+n.slice(1)).replace(/%s/g,n):v}return o}
+function pickLang(m){if(!BIL)return m;var x=split2(m);if(lang==='ca')return x.ca||x.es;if(lang==='es')return x.es;return m}
+function mean(w){return pickLang(w.m)}
+var WM=W.filter(function(w){return w.m});
+function box(t){return (P[t]||{}).b||0}
+var S=null;var ROOT=document.getElementById('appV');function $(s){if(s==='#appV')return ROOT;return ROOT.querySelector(s)||document.querySelector(s)}
+function E(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+function pick(pool,n){return SR.pick(pool,function(w){return w.t},n,P)}
+function prompt_(w){return dir===1||!w.m?w.t:mean(w)}function answer(w){return dir===1||!w.m?(mean(w)||'—'):w.t}
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\(.*?\)/g,' ').replace(/[^a-z0-9äöüß·' ]/g,' ').replace(/\s+/g,' ').trim()}
+/* ---- Stimme ---- */
+var VOICE=null;function vlang(){return D.src==='de'?'de-DE':(D.accent==='us'?'en-US':'en-GB')}
+var BADV=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|rocko|shelley|grandma|grandpa|eddy|flo\b|reed|sandy|novelty|compact/i;
+var GOODV=/premium|enhanced|erweitert|mejorad|millorad|natural|neural|siri/i;
+var NICEV={'en-GB':/daniel|serena|kate|arthur|martha|stephanie|oliver|jamie/i,'en-US':/samantha|ava|zoe|evan|nathan|allison|tom|susan|joelle|noelle/i,'de-DE':/anna|petra|markus|yannick|helena|martin/i};
+function vScore(v,lg){var s=0;var vl=v.lang.replace('_','-');if(vl===lg)s+=50;else if(vl.slice(0,2)===lg.slice(0,2))s+=20;else return -1;if(BADV.test(v.name))s-=60;if(GOODV.test(v.name))s+=30;if(NICEV[lg]&&NICEV[lg].test(v.name))s+=15;if(v.localService)s+=3;return s}
+function voicesFor(){if(!window.speechSynthesis)return [];var lg=vlang();return speechSynthesis.getVoices().map(function(v){return {v:v,s:vScore(v,lg)}}).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s}).map(function(x){return x.v})}
+function pickVoice(){var vs=voicesFor();VOICE=(PREF.voice&&vs.filter(function(v){return v.name===PREF.voice})[0])||vs[0]||null;if(S===null&&document.getElementById('vsel'))menu()}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+var HASV=!!window.speechSynthesis&&!!D.tts;
+function spoken(t){return String(t).replace(/\bsth\.?(?=\s|$)/gi,'something').replace(/\bsb\.?(?=\s|$)/gi,'somebody').replace(/\bsb's\b/gi,"somebody's").replace(/\betw\.?(?=\s|$)/gi,'etwas').replace(/\bjdn\.?(?=\s|$)/gi,'jemanden').replace(/\bjdm\.?(?=\s|$)/gi,'jemandem').replace(/\bjds\.?(?=\s|$)/gi,'jemandes').replace(/[()\/]/g,' ')}
+function say(t,slow){if(PREF.mute||!HASV)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(spoken(t));u.lang=vlang();if(VOICE)u.voice=VOICE;u.rate=slow?0.55:0.95;speechSynthesis.speak(u)}catch(e){}}
+function spk(t){return HASV&&!PREF.mute?'<span class="spk"><button data-say="'+E(t)+'" title="anhören">🔊</button><button data-slow="'+E(t)+'" title="langsam">🐢</button></span>':''}
+/* ---- Ablenker ---- */
+function wc(t){return String(t).trim().split(/\s+/).length}
+function isVerb(t){return /^to\s/i.test(t)}
+function pre(a,b){a=a.toLowerCase();b=b.toLowerCase();var p=0;while(p<a.length&&p<b.length&&a[p]===b[p])p++;return p}
+function smart(w,n,ex){var tgt=dir===1?mean(w):w.t;var c=WM.filter(function(x){return x.t!==w.t}).map(function(x){var lab=dir===1?mean(x):x.t;
+  var sc=((wc(x.t)>1)===(wc(w.t)>1)?3:0)+(isVerb(x.t)===isVerb(w.t)?2:0)-Math.abs(lab.length-tgt.length)/6+(dir===2?pre(x.t,w.t)*0.8:0)+Math.random()*1.5;return {l:lab,s:sc}});
+  c.sort(function(a,b){return b.s-a.s});var out=[];c.forEach(function(x){var k=norm(x.l);if(out.length<n&&!ex[k]){ex[k]=1;out.push(x.l)}});return out}
+var ALLANS=null;function allAns(){if(ALLANS)return ALLANS;ALLANS={};W.forEach(function(w){ALLANS[norm(w.t)]=1;[w.m,w.es,w.ca].forEach(function(m){if(m)ALLANS[norm(m)]=1});split2(w.m);});return ALLANS}
+function options(w){var cor=answer(w);var ex={};ex[norm(cor)]=1;var all=allAns();
+  var cust=(dir===1?w.dm.map(pickLang):w.dt).filter(function(d){var k=norm(d);if(!k||ex[k]||all[k])return false;ex[k]=1;return true});
+  var list=shuf(cust).slice(0,3);list=list.concat(smart(w,3-list.length,ex));
+  return shuf([{l:cor,ok:true}].concat(list.map(function(l){return {l:l,ok:false}})))}
+/* ---- Ansicht ---- */
+function seg(name,opts,cur){return '<div class="seg">'+opts.map(function(o){return '<button data-'+name+'="'+o[0]+'" class="'+(String(cur)===String(o[0])?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>'}
+function head(){return '<div class="tb"><button class="lnk" data-menu="1">'+L().back+'</button><span class="muted">'+(S.i+1)+' / '+S.q.length+'</span>'+(HASV?'<button class="lnk" data-mute="1" title="'+L().sound+'">'+(PREF.mute?'🔇':'🔊')+'</button>':'<span></span>')+'</div><div class="bar"><i style="width:'+(S.i/S.q.length*100)+'%"></i></div>'}
+function menu(){S=null;if(HASV)speechSynthesis.cancel();var l=L();var learned=W.filter(function(w){return box(w.t)>=3}).length;
+ $('#appV').innerHTML=(SH.both?'<button class="lnk" data-home="1">← '+SH.t('home')+'</button>':'')+'<h1>'+E(l.title)+' · '+E(D.name)+'</h1><div class="sub">'+W.length+' '+l.words+' · '+learned+' '+l.learned+' · '+E(D.date)+'</div>'+
+ '<div class="dots">'+W.map(function(w){return '<i class="b'+Math.min(3,box(w.t))+'"></i>'}).join('')+'</div>'+
+ (BIL?'<div class="lbl">'+l.lang+'</div>'+seg('lang',[['es','Español'],['ca','Català'],['both',l.both]],lang):'')+
+ seg('dir',[[1,l.dir1],[2,l.dir2]],dir)+
+ '<div class="card"><button class="btn p" data-start="cards">'+l.cards+'</button>'+(WM.length>=4||WM.some(function(w){return w.dm.length})?'<button class="btn" data-start="mc">'+l.mc+'</button>':'')+(WM.length?'<button class="btn" data-start="write">'+l.write+'</button>':'')+(HASV?'<button class="btn" data-start="listen">'+l.listen+'</button>':'')+'<button class="btn" data-start="hard">'+l.hard+'</button></div>'+
+ (HASV?'<div class="tg"><label><input type="checkbox" data-pmute="1" '+(PREF.mute?'':'checked')+'> 🔊 '+l.sound+'</label><label><input type="checkbox" data-pauto="1" '+(PREF.auto?'checked':'')+' '+(PREF.mute?'disabled':'')+'> '+l.autoR+'</label>'+(function(){var vs=voicesFor();return vs.length>1&&!PREF.mute?'<label class="vrow">'+l.sound+': <select id="vsel">'+vs.map(function(v){return '<option '+(VOICE&&v.name===VOICE.name?'selected':'')+'>'+E(v.name)+'</option>'}).join('')+'</select> <button class="lnk" data-say="'+E(W[0]?W[0].t:'hello')+'">▶</button></label>':''})()+'</div>':'')}
+function start(mode){var pool=mode==='mc'||mode==='write'?WM:W;if(mode==='hard'){pool=W.filter(function(w){return P[w.t]&&box(w.t)<=1});if(!pool.length){alert(L().noHard);return}}
+ S={mode:mode==='hard'?'cards':mode,orig:mode,q:pick(pool,Math.min(10,pool.length)),i:0,ok:0,hard:[],good:[],flip:false};step()}
+function grade(w,good){P[w.t]=SR.upd(P[w.t],good);sv();if(good){S.ok++;if(S.hard.indexOf(w.t)<0&&S.good.indexOf(w.t)<0)S.good.push(w.t)}else{if(S.hard.indexOf(w.t)<0)S.hard.push(w.t);var gi=S.good.indexOf(w.t);if(gi>=0)S.good.splice(gi,1)}}
+function step(){var l=L();if(S.i>=S.q.length)return result();var w=S.q[S.i];var pr=head();var tIsPrompt=dir===1||!w.m;
+ if(S.mode==='cards'){$('#appV').innerHTML=pr+'<div class="card big" data-flip="1">'+E(prompt_(w))+(tIsPrompt?spk(w.t):'')+(S.flip?'<div class="ans">'+E(answer(w))+'</div>'+(!tIsPrompt?spk(w.t):''):'<div class="muted">'+l.tap+'</div>')+'</div>'+(S.flip?'<div class="row"><button class="btn bad" data-grade="0">'+l.again+'</button><button class="btn ok" data-grade="1">'+l.knew+'</button></div>':'<button class="btn p" data-flip="1">'+l.show+'</button>')}
+ if(S.mode==='mc'){S.opts=options(w);
+  $('#appV').innerHTML=pr+'<div class="card big">'+E(prompt_(w))+(tIsPrompt?spk(w.t):'')+'</div>'+S.opts.map(function(o,k){return '<button class="btn" id="o'+k+'" data-mc="'+k+'">'+E(o.l)+'</button>'}).join('')}
+ if(S.mode==='write'){S.done=false;$('#appV').innerHTML=pr+'<div class="card big">'+E(prompt_(w))+(tIsPrompt?spk(w.t):'')+'</div><div class="muted" style="margin-top:10px">'+(dir===1?l.typeM:l.typeT)+'</div><input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn p" id="wb" data-wr="1">'+l.check+'</button><div id="fb"></div>';setTimeout(function(){$('#inp').focus()},50)}
+ if(S.mode==='listen'){S.done=false;$('#appV').innerHTML=pr+'<div class="card big"><div class="spk lg"><button data-say="'+E(w.t)+'">🔊</button><button data-slow="'+E(w.t)+'">🐢</button></div></div><div class="muted" style="margin-top:10px">'+l.typeH+'</div><input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn p" id="wb" data-wr="1">'+l.check+'</button><div id="fb"></div>';setTimeout(function(){say(w.t);$('#inp').focus()},250)}}
+function mc(k){if(S.lock)return;S.lock=true;var w=S.q[S.i];var good=S.opts[k].ok;grade(w,good);S.opts.forEach(function(o,j){if(o.ok)$('#o'+j).classList.add('ok');else if(j===k)$('#o'+j).classList.add('bad')});
+ if(dir===2&&PREF.auto)say(w.t);setTimeout(function(){S.lock=false;S.i++;step()},good?800:1700)}
+function alts(w){if(dir!==1||S.mode==='listen')return [w.t];var src=[w.es,w.ca,w.m].join(' / ');return src.split(/\s\/\s|[,;]|\//).map(norm).filter(Boolean)}
+function strip(s){return s.replace(/^(to|el|la|los|las|un|una|l'|der|die|das|den|dem|ein|eine|sich)\s+/,'')}
+function wr(){var l=L();var w=S.q[S.i];if(S.done){S.i++;return step()}var v=norm($('#inp').value);if(!v)return;
+ var good=alts(w).some(function(a){var n=norm(a);return n===v||strip(n)===strip(v)});grade(w,good);S.done=true;var showT=S.mode==='listen'||dir===2;
+ $('#fb').innerHTML='<div class="card '+(good?'ok':'bad')+'">'+(good?l.correct+' <span class="muted">'+E(S.mode==='listen'?w.t+(w.m?' – '+mean(w):''):answer(w))+'</span>':l.wrong+' <b>'+E(S.mode==='listen'?w.t:answer(w))+'</b>'+(S.mode==='listen'&&w.m?' <span class="muted">– '+E(mean(w))+'</span>':''))+(showT?spk(w.t):'')+'</div>';
+ $('#wb').textContent=l.next;$('#inp').disabled=true;$('#wb').focus();if(showT&&!good&&PREF.auto)say(w.t)}
+function today(){var d=new Date();return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'}
+var LASTMSG='';
+function result(){var l=L();var h=S.hard.join(', '),g=S.good.join(', ');var mname={cards:l.cards,mc:l.mc,write:l.write,listen:l.listen,hard:l.hard}[S.orig]||'';
+ var msg=l.hello+(D.teacher?' '+D.teacher:'')+', '+l.did+'\n'+l.res+': '+S.ok+' / '+S.q.length+' · '+mname+' · '+today()+'\n\n'+(h?'✗ '+l.hardL+': '+h+'\n':'')+(g?'✓ '+l.okL+': '+g+'\n':'')+'\n– '+D.name;LASTMSG=msg;var C=SH.copyT();
+ $('#appV').innerHTML='<h1>'+l.done+'</h1><div class="card big">'+l.score+': '+S.ok+' / '+S.q.length+(h?'<div class="muted">'+l.hardList+' '+E(h)+'</div>':'')+'</div>'+
+ '<div class="card info" style="margin-top:14px">'+C.how+'</div><button class="btn p" data-vcopy="1" id="vcpb">📋 '+C.copy+'</button>'+
+ '<textarea id="vmsg" readonly style="width:100%;margin-top:8px;font-size:13px;padding:8px;border:1px solid #e1e2df;min-height:110px">'+E(msg)+'</textarea>'+
+ '<button class="btn" data-start="'+S.orig+'">'+l.repeat+'</button><button class="btn" data-menu="1">'+l.menu+'</button>';SH.done(LASTMSG,'appV')}
+document.addEventListener('click',function(e){if(SH.cur!=='V')return;var b=e.target.closest('[data-vcopy],[data-start],[data-lang],[data-dir],[data-flip],[data-grade],[data-mc],[data-wr],[data-menu],[data-say],[data-slow],[data-mute]');if(!b)return;var d=b.dataset;
+ if(d.vcopy){SH.copy(LASTMSG,$('#vcpb'),$('#vmsg'));return}if(d.say!=null){e.stopPropagation();say(d.say);return}if(d.slow!=null){e.stopPropagation();say(d.slow,true);return}
+ if(d.mute){PREF.mute=!PREF.mute;sv();if(PREF.mute&&HASV)speechSynthesis.cancel();step();return}
+ if(d.lang){lang=d.lang;PREF.lang=lang;sv();menu()}else if(d.dir){dir=+d.dir;PREF.dir=dir;sv();menu()}else if(d.start)start(d.start);else if(d.menu)menu();
+ else if(d.flip&&S&&!S.flip){S.flip=true;step();if(PREF.auto)say(S.q[S.i].t)}else if(d.grade!=null){grade(S.q[S.i],d.grade==='1');S.i++;S.flip=false;step()}else if(d.mc!=null)mc(+d.mc);else if(d.wr)wr()});
+document.addEventListener('change',function(e){if(SH.cur!=='V')return;var t=e.target;if(t.id==='vsel'){PREF.voice=t.value;sv();pickVoice();say(W[0]?W[0].t:'hello');return}if(t.dataset.pmute){PREF.mute=!t.checked;sv();if(PREF.mute&&HASV)speechSynthesis.cancel();menu()}if(t.dataset.pauto){PREF.auto=t.checked;sv()}});
+document.addEventListener('keydown',function(e){if(SH.cur==='V'&&e.key==='Enter'&&S&&(S.mode==='write'||S.mode==='listen')&&$('#wb')){e.preventDefault();wr()}});
+SH.apps.V={show:function(){menu()},ok:function(){var l=L();return S&&S.done?l.next:l.check}};
+})();
+if(DATA.B)(function(){var D=DATA.B;
+
+var LL={
+es:{title:'Tiempos verbales',sub:'Präsens · Präteritum · Perfekt · Plusquamperfekt · Futur I · Futur II',m_class:'¿Regular o irregular?',m_stamm:'Formas principales',m_conj:'Conjugar',m_sent:'Frases',m_hard:'Verbos difíciles',vg:'Grupo vocálico',vgAll:'todos los grupos',
+ rnd:'Ejercicios por ronda',homeT:'Guárdalo en la pantalla de inicio',homeB:'Así lo tienes siempre a mano como una app y no se pierde tu progreso.<br><br><b>iPhone:</b> abre el enlace en <b>Safari</b> (no dentro de WhatsApp: toca ··· o el icono de la brújula → «Abrir en Safari»). Luego toca <b>Compartir</b> <span style="font-size:16px">⬆︎</span> → <b>«Añadir a pantalla de inicio»</b>.<br><br><b>Android:</b> abre el enlace en <b>Chrome</b> (en WhatsApp: ⋮ → «Abrir en Chrome»). Luego toca <b>⋮</b> → <b>«Añadir a pantalla de inicio»</b>.<br><br>Usa siempre el icono de la pantalla de inicio para practicar.',helpEN:"<details class=\"hd\"><summary>Regular o irregular</summary><div><b>Regular:</b> -ed en pasado y participio: work – worked – worked. Ortografía: live → lived, stop → stopped, study → studied.<br><b>Irregular:</b> forma propia: go – went – gone.</div></details><details class=\"hd\"><summary>Grupos (irregulares)</summary><div>Las tres iguales: cut, put, let, hit, cost, shut<br>Pasado = participio: buy – bought, think – thought, teach – taught, keep – kept, sleep – slept, make – made, tell – told<br>i – a – u: sing – sang – sung, drink, swim, begin<br>Participio en -n: give – given, take – taken, write – written, speak – spoken, know – known<br>Sueltos: be – was/were – been, go – went – gone, do – did – done</div></details><details class=\"hd\"><summary>Present Simple</summary><div>he / she / it + <b>-s</b>: works. <b>-es</b> tras s, sh, ch, x, o: watches, goes, does. Consonante + y → <b>-ies</b>: studies. have → has.</div></details><details class=\"hd\"><summary>Past Simple o Present Perfect</summary><div><b>Past Simple:</b> acción terminada con momento concreto (yesterday, last year, ago, in 2020).<br><b>Present Perfect</b> (have/has + participio): sin momento concreto; experiencia o resultado hasta ahora (ever, never, already, yet, just, since, for).</div></details><details class=\"hd\"><summary>Past Perfect</summary><div>had + participio: algo anterior a otro pasado. When we arrived, the film <b>had started</b>.</div></details><details class=\"hd\"><summary>Future y Future Perfect</summary><div><b>will</b> + infinitivo: decisiones, promesas, predicciones (I'll help you).<br><b>will have</b> + participio: terminado antes de un momento futuro (By Friday I will have finished).</div></details>",subEN:'Present · Past · Perfect · Future',regHE:'-ed: worked, played',irrHE:'forma propia: go – went – gone',irrE:'Irregular',part:'participio',inf:'infinitivo',lvl:'Nivel',tens:'Tiempos (pulsa para activar/desactivar) ',noSent:'No hay frases para el Präsens – elige también otro tiempo.',pers:'Personas',both:'todas',upto:'hasta',all:'todos',back:'← Menú',reg:'Regular',irr:'Irregular (fuerte)',mix:'Mixto',regH:'-te / ge-…-t, sin cambio vocálico',irrH:'cambio vocálico, -en',mixH:'cambio vocálico + -te',
+ pres:'Präsens',praet:'Präteritum',perf:'Perfekt',check:'Comprobar',next:'Siguiente',correct:'¡Correcto!',wrong:'Respuesta correcta:',almost:'Correcto – fíjate en la ortografía:',
+ done:'¡Terminado!',score:'Resultado',repeat:'Otra vez',menu:'Menú',send:'Enviar resultado a ',hardL:'Difíciles',okL:'Bien',hello:'Hola',did:'he practicado los verbos.',res:'Resultado',
+ noHard:'Todavía no hay verbos difíciles. ¡Bien!',learned:'dominados',verbs:'verbos',type:'Escribe la forma',hint:'Pista',perfH:'con hat o ist',pqpH:'con hatte o war',f1H:'werden + infinitivo',f2H:'werden + Partizip + haben/sein',help:'Ayuda',
+ helpT:"<details class=\"hd\"><summary>Regular, irregular, mixto</summary><div><b>Regular:</b> machen – machte – gemacht (la mayoría, sin excepciones)<br><b>Irregular:</b> cambio vocálico, Partizip en -en: singen – sang – gesungen<br><b>Mixto:</b> cambio vocálico + -te/-t: bringen – brachte – gebracht. Pocos: brennen, kennen, nennen, rennen, senden, wenden, denken, wissen y los modales.</div></details><details class=\"hd\"><summary>Grupos de vocales (irregulares)</summary><div>ei–ie–ie: bleiben, schreiben · ei–i–i: beißen, schneiden<br>ie–o–o: fliegen, verlieren · i–a–u: singen, trinken · i–a–o: beginnen, schwimmen<br>e–a–o: sprechen, helfen · e–a–e: geben, lesen<br>a–ie–a: fallen, schlafen · a–u–a: fahren, tragen<br>Sueltos: gehen, stehen, kommen, sein, tun</div></details><details class=\"hd\"><summary>Präsens</summary><div>Cambio vocálico (e→i/ie, a→ä) solo con <b>du</b> y <b>er/sie/es</b>: ich fahre, du fährst, er fährt, wir fahren.</div></details><details class=\"hd\"><summary>Präteritum</summary><div>ich = er siempre. Irregulares sin terminación (ging), regulares con -te (machte).<br>du -st · wir -en · ihr -t · sie -en</div></details><details class=\"hd\"><summary>Perfekt: hat o ist</summary><div><b>ist:</b> movimiento o cambio de estado sin objeto directo (gehen, fahren, werden, sterben) + sein, bleiben, passieren.<br><b>hat:</b> todo lo demás. Con objeto → hat: Ich habe das Auto gefahren.<br>Sin ge- con be-, ver-, er-, ent-, zer- y -ieren (verloren, studiert).</div></details><details class=\"hd\"><summary>Plusquamperfekt</summary><div>hatte/war + Partizip: ich hatte gegessen. Algo anterior a otro pasado.<br>Nachdem ich gegessen <b>hatte</b>, ging ich. · Nachdem ich gegessen <b>habe</b>, gehe ich.</div></details><details class=\"hd\"><summary>Futur I y II</summary><div><b>Futur I:</b> werden + infinitivo: ich werde gehen. Planes, promesas, suposiciones (Er wird krank sein).<br><b>Futur II:</b> werden + Partizip + haben/sein: er wird gegangen sein. Suele ser una suposición sobre el pasado.</div></details><details class=\"hd\"><summary>¿Cuándo Präteritum?</summary><div>Al escribir y narrar. Hablando: Perfekt – salvo sein, haben, modales, wissen, es gab.</div></details>"},
+ca:{title:'Temps verbals',sub:'Präsens · Präteritum · Perfekt · Plusquamperfekt · Futur I · Futur II',m_class:'Regular o irregular?',m_stamm:'Formes principals',m_conj:'Conjugar',m_sent:'Frases',m_hard:'Verbs difícils',vg:'Grup vocàlic',vgAll:'tots els grups',
+ rnd:'Exercicis per ronda',homeT:'Desa-ho a la pantalla d\'inici',homeB:'Així el tens sempre a mà com una app i no es perd el teu progrés.<br><br><b>iPhone:</b> obre l\'enllaç a <b>Safari</b> (no dins de WhatsApp: toca ··· o la icona de la brúixola → «Obre a Safari»). Després toca <b>Comparteix</b> <span style="font-size:16px">⬆︎</span> → <b>«Afegeix a la pantalla d\'inici»</b>.<br><br><b>Android:</b> obre l\'enllaç a <b>Chrome</b> (a WhatsApp: ⋮ → «Obre a Chrome»). Després toca <b>⋮</b> → <b>«Afegeix a la pantalla d\'inici»</b>.<br><br>Fes servir sempre la icona de la pantalla d\'inici per practicar.',helpEN:"<details class=\"hd\"><summary>Regular o irregular</summary><div><b>Regular:</b> -ed en passat i participi: work – worked – worked. Ortografia: live → lived, stop → stopped, study → studied.<br><b>Irregular:</b> forma pròpia: go – went – gone.</div></details><details class=\"hd\"><summary>Grups (irregulars)</summary><div>Les tres iguals: cut, put, let, hit, cost, shut<br>Passat = participi: buy – bought, think – thought, teach – taught, keep – kept, sleep – slept, make – made, tell – told<br>i – a – u: sing – sang – sung, drink, swim, begin<br>Participi en -n: give – given, take – taken, write – written, speak – spoken, know – known<br>Solts: be – was/were – been, go – went – gone, do – did – done</div></details><details class=\"hd\"><summary>Present Simple</summary><div>he / she / it + <b>-s</b>: works. <b>-es</b> després de s, sh, ch, x, o: watches, goes, does. Consonant + y → <b>-ies</b>: studies. have → has.</div></details><details class=\"hd\"><summary>Past Simple o Present Perfect</summary><div><b>Past Simple:</b> acció acabada amb un moment concret (yesterday, last year, ago, in 2020).<br><b>Present Perfect</b> (have/has + participi): sense moment concret; experiència o resultat fins ara (ever, never, already, yet, just, since, for).</div></details><details class=\"hd\"><summary>Past Perfect</summary><div>had + participi: una cosa anterior a un altre passat. When we arrived, the film <b>had started</b>.</div></details><details class=\"hd\"><summary>Future i Future Perfect</summary><div><b>will</b> + infinitiu: decisions, promeses, prediccions (I'll help you).<br><b>will have</b> + participi: acabat abans d'un moment futur (By Friday I will have finished).</div></details>",subEN:'Present · Past · Perfect · Future',regHE:'-ed: worked, played',irrHE:'forma pròpia: go – went – gone',irrE:'Irregular',part:'participi',inf:'infinitiu',lvl:'Nivell',tens:'Temps (toca per activar/desactivar) ',noSent:'No hi ha frases per al Präsens – tria també un altre temps.',pers:'Persones',both:'totes',upto:'fins a',all:'tots',back:'← Menú',reg:'Regular',irr:'Irregular (fort)',mix:'Mixt',regH:'-te / ge-…-t, sense canvi vocàlic',irrH:'canvi vocàlic, -en',mixH:'canvi vocàlic + -te',
+ pres:'Präsens',praet:'Präteritum',perf:'Perfekt',check:'Comprova',next:'Següent',correct:'Correcte!',wrong:'Resposta correcta:',almost:'Correcte – fixa\'t en l\'ortografia:',
+ done:'Fet!',score:'Resultat',repeat:'Una altra vegada',menu:'Menú',send:'Envia el resultat a ',hardL:'Difícils',okL:'Bé',hello:'Hola',did:'he practicat els verbs.',res:'Resultat',
+ noHard:'Encara no hi ha verbs difícils. Molt bé!',learned:'dominats',verbs:'verbs',type:'Escriu la forma',hint:'Pista',perfH:'amb hat o ist',pqpH:'amb hatte o war',f1H:'werden + infinitiu',f2H:'werden + Partizip + haben/sein',help:'Ajuda',
+ helpT:"<details class=\"hd\"><summary>Regular, irregular, mixt</summary><div><b>Regular:</b> machen – machte – gemacht (la majoria, sense excepcions)<br><b>Irregular:</b> canvi vocàlic, Partizip en -en: singen – sang – gesungen<br><b>Mixt:</b> canvi vocàlic + -te/-t: bringen – brachte – gebracht. Pocs: brennen, kennen, nennen, rennen, senden, wenden, denken, wissen i els modals.</div></details><details class=\"hd\"><summary>Grups de vocals (irregulars)</summary><div>ei–ie–ie: bleiben, schreiben · ei–i–i: beißen, schneiden<br>ie–o–o: fliegen, verlieren · i–a–u: singen, trinken · i–a–o: beginnen, schwimmen<br>e–a–o: sprechen, helfen · e–a–e: geben, lesen<br>a–ie–a: fallen, schlafen · a–u–a: fahren, tragen<br>Solts: gehen, stehen, kommen, sein, tun</div></details><details class=\"hd\"><summary>Präsens</summary><div>Canvi vocàlic (e→i/ie, a→ä) només amb <b>du</b> i <b>er/sie/es</b>: ich fahre, du fährst, er fährt, wir fahren.</div></details><details class=\"hd\"><summary>Präteritum</summary><div>ich = er sempre. Irregulars sense terminació (ging), regulars amb -te (machte).<br>du -st · wir -en · ihr -t · sie -en</div></details><details class=\"hd\"><summary>Perfekt: hat o ist</summary><div><b>ist:</b> moviment o canvi d'estat sense complement directe (gehen, fahren, werden, sterben) + sein, bleiben, passieren.<br><b>hat:</b> tota la resta. Amb objecte → hat: Ich habe das Auto gefahren.<br>Sense ge- amb be-, ver-, er-, ent-, zer- i -ieren (verloren, studiert).</div></details><details class=\"hd\"><summary>Plusquamperfekt</summary><div>hatte/war + Partizip: ich hatte gegessen. Una cosa anterior a un altre passat.<br>Nachdem ich gegessen <b>hatte</b>, ging ich. · Nachdem ich gegessen <b>habe</b>, gehe ich.</div></details><details class=\"hd\"><summary>Futur I i II</summary><div><b>Futur I:</b> werden + infinitiu: ich werde gehen. Plans, promeses, suposicions (Er wird krank sein).<br><b>Futur II:</b> werden + Partizip + haben/sein: er wird gegangen sein. Sol ser una suposició sobre el passat.</div></details><details class=\"hd\"><summary>Quan Präteritum?</summary><div>Per escriure i narrar. Parlant: Perfekt – excepte sein, haben, modals, wissen, es gab.</div></details>"}};
+var K='repas-verben-'+D.id,P={},PREF={};try{P=JSON.parse(localStorage.getItem(K)||'{}');PREF=JSON.parse(localStorage.getItem(K+'-pref')||'{}')}catch(e){}
+function sv(){try{localStorage.setItem(K,JSON.stringify(P));localStorage.setItem(K+'-pref',JSON.stringify(PREF))}catch(e){}}
+var EN=D.src==='en';var rlen=PREF.len||10;var lang=D.lang||'es',lvl=PREF.lvl||D.lvl||'C1',pers=PREF.pers||'all',tens=PREF.tens||['pres','praet','perf'];var LV=['A1','A2','B1','B2','C1','C2'];
+function isApp(){try{return window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches}catch(e){return false}}
+function L(){var o=LL[lang];if(!EN)return o;var c={};for(var k in o)c[k]=o[k];c.helpT=o.helpEN;c.sub=o.subEN;c.regH=o.regHE;c.irrH=o.irrHE;c.irr=o.irrE;return c}
+var ROOT=document.getElementById('appB');function $(s){if(s==='#appB')return ROOT;return ROOT.querySelector(s)||document.querySelector(s)}
+function E(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+function tr(v){return lang==='ca'?v.ca:v.es}
+function box(k){return (P[k]||{}).b||0}
+function pool(){var m=lvl==='all'?99:LV.indexOf(lvl);return D.verbs.filter(function(v){return LV.indexOf(v.l)<=m&&(vg==='all'||VG(v)===vg)})}
+function pick(arr,n){return SR.pick(arr,function(v){return v.i},n,P)}
+/* --- Formen --- */
+function alts(s){return String(s).split(' / ').map(function(x){return x.trim()}).filter(Boolean)}
+function perfAlts(s){var out=[];alts(s).forEach(function(a){var m=a.match(/^(hat\/ist|hat|ist)\s+(.+)$/);if(!m){out.push({aux:'',p:a});return}m[1].split('/').forEach(function(x){out.push({aux:x,p:m[2]})})});return out}
+var PERS=EN?[['I',0],['you',1],['he / she / it',2],['we',3],['you',4],['they',5]]:[['ich',0],['du',1],['er / sie / es',2],['wir',3],['ihr',4],['sie / Sie',5]];
+var AUX={hat:['habe','hast','hat','haben','habt','haben'],ist:['bin','bist','ist','sind','seid','sind']};var AUXP={hat:['hatte','hattest','hatte','hatten','hattet','hatten'],ist:['war','warst','war','waren','wart','waren']};
+function praetForms(stem,pi){var e=/e$/.test(stem),sib=/(s|ß|z|x)$/.test(stem),td=/(t|d)$/.test(stem);
+ if(pi===0||pi===2)return [stem];if(pi===3||pi===5)return [stem+(e?'n':'en')];
+ if(pi===1){if(e)return [stem+'st'];if(sib)return [stem+'est',stem+'t'];if(td)return [stem+'est',stem+'st'];return [stem+'st']}
+ if(pi===4){if(e)return [stem+'t'];if(td)return [stem+'et'];return [stem+'t']}}
+var PIRR={sein:'bin|bist|ist|sind|seid|sind',haben:'habe|hast|hat|haben|habt|haben',werden:'werde|wirst|wird|werden|werdet|werden',wissen:'weiß|weißt|weiß|wissen|wisst|wissen',
+ 'dürfen':'darf|darfst|darf|dürfen|dürft|dürfen','können':'kann|kannst|kann|können|könnt|können','mögen':'mag|magst|mag|mögen|mögt|mögen','müssen':'muss|musst|muss|müssen|müsst|müssen',
+ sollen:'soll|sollst|soll|sollen|sollt|sollen',wollen:'will|willst|will|wollen|wollt|wollen',tun:'tue|tust|tut|tun|tut|tun',bersten:'berste|birst|birst|bersten|berstet|bersten',gebären:'gebäre|gebärst / gebierst|gebärt / gebiert|gebären|gebärt|gebären'};
+function presForms(v,er,pi){if(PIRR[v.i]){return alts(PIRR[v.i].split('|')[pi])}
+ var inf=v.i,stem=inf.replace(/e?n$/,'');if(pi===3||pi===5)return [inf];if(pi===2)return [er];if(pi===0)return [stem+'e'];
+ if(pi===4){return [stem+(/[td]$/.test(stem)||/[bcdfgkpqstvwxzß][mn]$/.test(stem)?'et':'t')]}
+ if(/(s|ß|z|x)$/.test(stem)&&!/sch$/.test(stem))return [er];
+ if(/et$/.test(er))return [er.slice(0,-1)+'st'];
+ if(/t$/.test(stem))return [er+'st'];
+ return [er.replace(/t$/,'')+'st']}
+function answersFor(v,t,pi){return EN?answersEN(v,t,pi):answersDE(v,t,pi)}
+function answersEN(v,t,pi){var base=v.i,pp=alts(v.f);
+ if(v.i==='be'){if(t==='pres')return [['am','are','is','are','are','are'][pi]];if(t==='praet')return [['was','were','was','were','were','were'][pi]]}
+ if(t==='pres')return pi===2?alts(v.p):[base];if(t==='praet')return alts(v.t);
+ if(t==='perf')return pp.map(function(x){return (pi===2?'has ':'have ')+x});if(t==='pqp')return pp.map(function(x){return 'had '+x});
+ if(t==='fut1')return ['will '+base];return pp.map(function(x){return 'will have '+x})}
+function answersDE(v,tense,pi){if(tense==='pres'){var o0=[];alts(v.p).forEach(function(er){o0=o0.concat(presForms(v,er,pi))});return o0.filter(function(x,i,a){return a.indexOf(x)===i})}
+ if(tense==='praet'){var o=[];alts(v.t).forEach(function(st){o=o.concat(praetForms(st,pi))});return o}
+ var WRD=['werde','wirst','wird','werden','werdet','werden'];if(tense==='fut1')return [WRD[pi]+' '+v.i];if(tense==='fut2'){var o3=[];perfAlts(v.f).forEach(function(x){o3.push(WRD[pi]+' '+x.p+' '+(x.aux==='ist'?'sein':'haben'))});return o3}
+ var o2=[];var AX=tense==='pqp'?AUXP:AUX;perfAlts(v.f).forEach(function(x){o2.push((x.aux?AX[x.aux][pi]+' ':'')+x.p)});return o2}
+function canon(s){return String(s).toLowerCase().replace(/ß/g,'ss').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim()}
+function exact(s){return String(s).toLowerCase().replace(/\s+/g,' ').trim()}
+function judge(input,list){var x=exact(input);if(!x)return null;for(var i=0;i<list.length;i++)if(exact(list[i])===x)return {ok:true,exact:true,a:list[i]};
+ for(var j=0;j<list.length;j++)if(canon(list[j])===canon(input))return {ok:true,exact:false,a:list[j]};return {ok:false,a:list[0]}}
+
+function nuc(s){var m=String(s).toLowerCase().match(/(ei|ie|au|äu|eu|ai|[aeiouäöü])/g);return m?m[m.length-1]:''}
+var VGC={};function VG(v){if(EN||v.k!=='s')return '';if(VGC[v.i]!=null)return VGC[v.i];
+ var a=nuc(v.i.replace(/e?n$/,'')),b=nuc(alts(v.t)[0].split(' ')[0]),pp=perfAlts(v.f)[0].p.split(' ').pop().replace(/^ge/,'').replace(/(en|t)$/,''),c=nuc(pp);
+ return VGC[v.i]=(a&&b&&c)?a+'–'+b+'–'+c:''}
+var VGS=(function(){if(EN)return [];var n={};D.verbs.forEach(function(v){var g=VG(v);if(g)n[g]=(n[g]||0)+1});return Object.keys(n).filter(function(g){return n[g]>=3}).sort(function(a,b){return n[b]-n[a]})})();
+var vg=PREF.vg&&VGS.indexOf(PREF.vg)>=0?PREF.vg:'all';
+function kind(v){return v.k}
+function stamm(v){if(EN)return v.i+' – '+alts(v.t).join(' / ')+' – '+alts(v.f).join(' / ');return v.i+' – '+alts(v.p)[0]+' – '+alts(v.t).join(' / ')+' – '+alts(v.f).join(' / ')}
+/* --- Ablauf --- */
+var S=null;
+function seg(name,opts,cur){return '<div class="seg">'+opts.map(function(o){return '<button data-'+name+'="'+o[0]+'" class="'+(String(cur)===String(o[0])?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>'}
+function menu(){S=null;var l=L();var pv=pool();var learned=pv.filter(function(v){return box(v.i)>=3}).length;
+ $('#appB').innerHTML=(SH.both?'<button class="lnk" data-home="1">← '+SH.t('home')+'</button>':'')+'<h1>'+l.title+' · '+E(D.name)+'</h1><div class="sub">'+l.sub+' · '+pv.length+' '+l.verbs+' · '+learned+' '+l.learned+'</div>'+
+ 
+ '<div class="lbl">'+l.lvl+'</div>'+seg('lvl',[['A2',l.upto+' A2'],['B1','B1'],['B2','B2'],['C1','C1'],['all',l.all]],lvl)+
+ (VGS.length?'<div class="lbl">'+l.vg+'</div><select id="vgsel" class="xsel"><option value="all">'+l.vgAll+'</option>'+VGS.map(function(g){return '<option value="'+g+'" '+(vg===g?'selected':'')+'>'+g+'</option>'}).join('')+'</select>':'')+
+ '<div class="lbl">'+l.tens+'</div><div class="seg wrap">'+(EN?[['pres','Present'],['praet','Past'],['perf','Pres. Perfect'],['pqp','Past Perfect'],['fut1','Future'],['fut2','Fut. Perfect']]:[['pres','Präsens'],['praet','Präteritum'],['perf','Perfekt'],['pqp','Plusquamperf.'],['fut1','Futur I'],['fut2','Futur II']]).map(function(o){return '<button data-tens="'+o[0]+'" class="'+(tens.indexOf(o[0])>=0?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>'+'<div class="lbl">'+l.pers+'</div>'+seg('pers',[['sg','Singular'],['pl','Plural'],['all',l.both]],pers)+'<div class="lbl">'+l.rnd+'</div>'+seg('len',[[10,'10'],[20,'20']],rlen)+'<div class="card"><button class="btn p" data-start="class">'+l.m_class+'</button><button class="btn" data-start="stamm">'+l.m_conj+'</button><button class="btn" data-start="sent">'+l.m_sent+'</button><button class="btn" data-start="hard">'+l.m_hard+'</button></div>'+
+ '<button class="btn" data-help="1" style="background:none;border:none;color:#2f6f6a">'+l.help+' ▾</button><div id="help"></div>'}
+function persIdx(){return pers==='sg'?[0,1,2]:pers==='pl'?[3,4,5]:[0,1,2,3,4,5]}
+function rndP(){var a=persIdx();return a[Math.floor(Math.random()*a.length)]}
+var PDESC={es:['1.ª persona singular','2.ª persona singular','3.ª persona singular','1.ª persona plural','2.ª persona plural','3.ª persona plural · forma de cortesía'],
+ ca:['1a persona singular','2a persona singular','3a persona singular','1a persona plural','2a persona plural','3a persona plural · tractament de cortesia']};
+if(EN){PDESC.es[5]='3.ª persona plural';PDESC.ca[5]='3a persona plural'}
+function pTag(pi){return '<div class="ptag"><b>'+PERS[pi][0]+'</b><span>'+PDESC[lang][pi]+'</span></div>'}
+function start(mode){var l=L();var pv=pool();var q;var orig=mode;var N=rlen;
+ if(mode==='class'){var c=pv.filter(function(v){return v.k!=='d'});var w=c.filter(function(v){return v.k==='w'}),o=c.filter(function(v){return v.k!=='w'});q=shuf(pick(w,Math.round(N/3)).concat(pick(o,N-Math.round(N/3))))}
+ else if(mode==='stamm'&&vg!=='all'){q=pick(pv,N).map(function(v){return {v:v,pi:rndP()}})}
+ else if(mode==='stamm'){q=shuf(pick(pv.filter(function(v){return v.k!=='w'}),N-Math.round(N/5)).concat(pick(pv.filter(function(v){return v.k==='w'}),Math.round(N/5)))).map(function(v){return {v:v,pi:rndP()}})}
+ else if(mode==='conj'){var PI=persIdx();q=pick(pv,N).map(function(v){var t=tens[Math.floor(Math.random()*tens.length)];return {v:v,t:t,pi:PI[Math.floor(Math.random()*PI.length)]}})}
+ else if(mode==='sent'){var ok={};pv.forEach(function(v){ok[v.i]=1});var tn={'Präteritum':'praet','Perfekt':'perf','Plusquamperfekt':'pqp','Futur I':'fut1','Futur II':'fut2','Present Simple':'pres','Past Simple':'praet','Present Perfect':'perf','Past Perfect':'pqp','Future (will)':'fut1','Future Perfect':'fut2'};var ss=D.sents.filter(function(s){return ok[s.v]&&tens.indexOf(tn[s.t])>=0});if(!ss.length){$('#help').innerHTML='<div class="card info">'+l.noSent+'</div>';return}q=SR.pick(ss,function(s){return s.v},N,P)}
+ else if(mode==='hard'){q=pv.filter(function(v){return P[v.i]&&box(v.i)<=1});if(!q.length){$('#help').innerHTML='<div class="card info">'+l.noHard+'</div>';return}q=shuf(q).slice(0,N).map(function(v){return {v:v,pi:rndP()}});mode='stamm'}
+ if(!q.length)return;S={mode:mode,orig:orig,q:q,i:0,ok:0,hard:[],good:[]};step()}
+function vOf(it){return it.v&&typeof it.v==='object'?it.v:(typeof it.v==='string'?D.verbs.filter(function(x){return x.i===it.v})[0]:it)}
+function grade(v,good){P[v.i]=SR.upd(P[v.i],good);sv();if(good){S.ok++;if(S.hard.indexOf(v.i)<0&&S.good.indexOf(v.i)<0)S.good.push(v.i)}else{if(S.hard.indexOf(v.i)<0)S.hard.push(v.i);var g=S.good.indexOf(v.i);if(g>=0)S.good.splice(g,1)}}
+function head(){return '<div class="tb"><button class="lnk" data-menu="1">'+L().back+'</button><span class="muted">'+(S.i+1)+' / '+S.q.length+'</span><button class="lnk" data-hov="1">'+L().help+' ?</button></div><div class="bar"><i style="width:'+(S.i/S.q.length*100)+'%"></i></div>'}
+var KEYS=EN?'':'<div class="keys"><button data-k="ä">ä</button><button data-k="ö">ö</button><button data-k="ü">ü</button><button data-k="ß">ß</button></div>';
+function hintT(t){var l=L();if(EN)return t==='perf'?'(have/has + '+l.part+')':t==='pqp'?'(had + '+l.part+')':t==='fut1'?'(will + '+l.inf+')':t==='fut2'?'(will have + '+l.part+')':'';return t==='perf'?'('+l.perfH+')':t==='pqp'?'('+l.pqpH+')':t==='fut1'?'('+l.f1H+')':t==='fut2'?'('+l.f2H+')':''}
+var TN=EN?{pres:'Present Simple',praet:'Past Simple',perf:'Present Perfect',pqp:'Past Perfect',fut1:'Future (will)',fut2:'Future Perfect'}:{pres:'Präsens',praet:'Präteritum',perf:'Perfekt',pqp:'Plusquamperfekt',fut1:'Futur I',fut2:'Futur II'};var ALLT=['pres','praet','perf','pqp','fut1','fut2'];
+function inRow(id,pi,tense,extra,noTag){return '<div class="trow">'+(noTag?'':'<div class="tline"><span class="tense1">'+TN[tense]+'</span>'+(extra?' <span class="muted">'+extra+'</span>':'')+'</div>')+'<div class="irow"><b>'+PERS[pi][0]+'</b><input type="text" id="'+id+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" enterkeyhint="done"></div></div>'}
+function step(){var l=L();if(S.i>=S.q.length)return result();S.done=false;var it=S.q[S.i];var h=head();var v=vOf(it);
+ if(S.mode==='class'){$('#appB').innerHTML=h+'<div class="card big">'+E(v.i)+'<div class="tr">'+E(tr(v))+'</div></div>'+
+  '<button class="btn" data-cls="w">'+l.reg+'<div class="muted">'+l.regH+'</div></button><button class="btn" data-cls="s">'+l.irr+'<div class="muted">'+l.irrH+'</div></button>'+(EN?'':'<button class="btn" data-cls="g">'+l.mix+'<div class="muted">'+l.mixH+'</div></button>')+'<div class="fb" id="fb"></div>'}
+ if(S.mode==='stamm'){$('#appB').innerHTML=h+'<div class="card big">'+E(v.i)+'<div class="tr">'+E(tr(v))+'</div></div>'+pTag(it.pi)+
+  tens.map(function(t,k){return inRow('f'+(k+1),it.pi,t,hintT(t))}).join('')+KEYS+
+  '<div class="fb" id="fb"></div><button class="btn p" id="wb" data-chk="1">'+l.check+'</button>';setTimeout(function(){var f=$('#f1');if(f)f.focus()},50)}
+ if(S.mode==='conj'){$('#appB').innerHTML=h+'<div class="card big">'+E(v.i)+'<div class="tr">'+E(tr(v))+'</div></div>'+pTag(it.pi)+
+  inRow('f1',it.pi,it.t,hintT(it.t))+KEYS+
+  '<div class="fb" id="fb"></div><button class="btn p" id="wb" data-chk="1">'+l.check+'</button>';setTimeout(function(){var f=$('#f1');if(f)f.focus()},50)}
+ if(S.mode==='sent'){$('#appB').innerHTML=h+'<div class="card"><div class="sent">'+E(it.s).replace('___','<span class="gap">&nbsp;</span>')+'</div><div class="muted" style="margin-top:10px">'+E(it.v)+' · '+E(tr(v))+'</div></div>'+
+  '<div class="tline"><span class="tense1">'+E(it.t||'')+'</span></div><input type="text" id="f1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" enterkeyhint="done" style="margin-top:6px">'+KEYS+'<div class="fb" id="fb"></div><button class="btn p" id="wb" data-chk="1">'+l.check+'</button>';setTimeout(function(){var f=$('#f1');if(f)f.focus()},50)}}
+function cls(c){if(S.done)return;S.done=true;var l=L();var v=S.q[S.i];var good=c===v.k;grade(v,good);if(!good)errAdd('Verbtyp');
+ document.querySelectorAll('[data-cls]').forEach(function(b){if(b.dataset.cls===v.k)b.classList.add('ok');else if(b.dataset.cls===c)b.classList.add('bad')});
+ $('#fb').innerHTML='<div class="card '+(good?'ok':'bad')+'">'+(good?l.correct:l.wrong+' <b>'+{w:l.reg,s:l.irr,g:l.mix}[v.k]+'</b>')+'<div class="forms">'+E(stamm(v))+'</div></div><button class="btn p" data-nx="1">'+l.next+'</button>'}
+
+var WHYT={es:{aux:'<b>{i}</b> forma el {t} con <b>{a}</b>.',ge:'<b>{i}</b> no lleva ge- en el Partizip (prefijo inseparable o -ieren): <b>{pp}</b>.',pen:'<b>{i}</b> es irregular: el Partizip acaba en <b>-en</b> ({pp}).',pt:'<b>{i}</b> es regular: el Partizip acaba en <b>-t</b> ({pp}).',pg:'Fíjate en el Partizip: <b>{pp}</b>.',
+ st:'<b>{i}</b> es irregular: en Präteritum no lleva -te, cambia la vocal: <b>{c}</b>.',wk:'<b>{i}</b> es regular: el Präteritum lleva <b>-te</b>: {c}.',mx:'<b>{i}</b> es mixto: cambia la vocal <b>y</b> lleva -te: {c}.',
+ vw:'<b>{i}</b> cambia la vocal con <b>du</b> y <b>er/sie/es</b>: {c}.',nv:'El cambio de vocal solo va con du y er/sie/es. Aquí: <b>{c}</b>.',end:'Fíjate en la terminación{p}: <b>{c}</b>.',fut:'Futur: <b>werden</b> conjugado + infinitivo: {c}.',
+ en_irr:'<b>{i}</b> es irregular: no lleva -ed → <b>{c}</b>.',en_has:'Con he/she/it va <b>has</b>, con las demás personas <b>have</b>.',en_pp:'Después de have/has/had va el participio (3.ª forma): <b>{pp}</b>, no {pt}.',
+ en_s:'Con he/she/it el Present Simple lleva <b>-s</b>: {c}.',en_s2:'La -s solo va con he/she/it: <b>{c}</b>.',en_will:'Future: <b>will</b> + infinitivo, igual para todas las personas: {c}.',help:'Ayuda ›',pers:' para «{x}»'},
+ ca:{aux:'<b>{i}</b> forma el {t} amb <b>{a}</b>.',ge:'<b>{i}</b> no porta ge- al Partizip (prefix inseparable o -ieren): <b>{pp}</b>.',pen:'<b>{i}</b> és irregular: el Partizip acaba en <b>-en</b> ({pp}).',pt:'<b>{i}</b> és regular: el Partizip acaba en <b>-t</b> ({pp}).',pg:'Fixa\'t en el Partizip: <b>{pp}</b>.',
+ st:'<b>{i}</b> és irregular: en Präteritum no porta -te, canvia la vocal: <b>{c}</b>.',wk:'<b>{i}</b> és regular: el Präteritum porta <b>-te</b>: {c}.',mx:'<b>{i}</b> és mixt: canvia la vocal <b>i</b> porta -te: {c}.',
+ vw:'<b>{i}</b> canvia la vocal amb <b>du</b> i <b>er/sie/es</b>: {c}.',nv:'El canvi de vocal només va amb du i er/sie/es. Aquí: <b>{c}</b>.',end:'Fixa\'t en la terminació{p}: <b>{c}</b>.',fut:'Futur: <b>werden</b> conjugat + infinitiu: {c}.',
+ en_irr:'<b>{i}</b> és irregular: no porta -ed → <b>{c}</b>.',en_has:'Amb he/she/it va <b>has</b>, amb les altres persones <b>have</b>.',en_pp:'Després de have/has/had va el participi (3a forma): <b>{pp}</b>, no {pt}.',
+ en_s:'Amb he/she/it el Present Simple porta <b>-s</b>: {c}.',en_s2:'La -s només va amb he/she/it: <b>{c}</b>.',en_will:'Future: <b>will</b> + infinitiu, igual per a totes les persones: {c}.',help:'Ajuda ›',pers:' per a «{x}»'}};
+var TNK={'Präsens':'pres','Präteritum':'praet','Perfekt':'perf','Plusquamperfekt':'pqp','Futur I':'fut1','Futur II':'fut2','Present Simple':'pres','Past Simple':'praet','Present Perfect':'perf','Past Perfect':'pqp','Future (will)':'fut1','Future Perfect':'fut2'};
+function wf(k,o){var s=(WHYT[lang]||WHYT.es)[k];for(var x in o)s=s.split('{'+x+'}').join(o[x]);return s}
+function auxOf(w){for(var a in AUX){if(AUX[a].indexOf(w)>=0||AUXP[a].indexOf(w)>=0)return a}if(w==='sein')return 'ist';if(w==='haben')return 'hat';return ''}
+function why(v,t,pi,inp,list){try{return EN?whyEN(v,t,pi,inp,list):whyDE(v,t,pi,inp,list)}catch(e){return null}}
+function whyDE(v,t,pi,inp,list){var x=exact(inp),c=list[0],w=x.split(' '),cw=exact(c).split(' '),I=E(v.i),C=E(c);
+ var P_=pi==null?'':wf('pers',{x:PERS[pi][0]});
+ if(t==='perf'||t==='pqp'||t==='fut2'){var pa=perfAlts(v.f),ok=pa.map(function(z){return z.aux}).filter(Boolean),ua=auxOf(t==='fut2'?w[w.length-1]:w[0]);
+  if(ua&&ok.length&&ok.indexOf(ua)<0){return {k:'hat/ist',h:4,m:wf('aux',{i:I,t:t==='fut2'?'Futur II':TN[t],a:ok[0]==='ist'?'sein':'haben'})}}
+  var up=t==='fut2'?w[w.length-2]:w[w.length-1],pps=pa.map(function(z){return z.p.toLowerCase()}),pp=pps[0];if(!up||pps.indexOf(up)>=0){return null}
+  var PP=E(pa[0].p);if(/^ge/.test(up)&&pp.indexOf('ge')<0)return {k:'ge-',h:4,m:wf('ge',{i:I,pp:PP})};
+  if(/en$/.test(pp)&&/t$/.test(up))return {k:'Partizip',h:0,m:wf('pen',{i:I,pp:PP})};if(/t$/.test(pp)&&/en$/.test(up))return {k:'Partizip',h:0,m:wf('pt',{i:I,pp:PP})};
+  return {k:'Partizip',h:0,m:wf('pg',{pp:PP})}}
+ if(t==='praet'){var u=w[0],cc=cw[0],te=/te(st|n|t)?$/.test(u)&&!/te(st|n|t)?$/.test(cc);
+  if(v.k==='s'&&te)return {k:'Präteritum -te',h:3,m:wf('st',{i:I,c:C})};
+  if(v.k==='w'&&/te(st|n|t)?$/.test(cc)&&!/te(st|n|t)?$/.test(u))return {k:'Präteritum -te',h:3,m:wf('wk',{i:I,c:C})};
+  var st=exact(alts(v.t)[0].split(' ')[0]);if(u.indexOf(st.slice(0,Math.max(2,st.length-1)))===0)return {k:'Endung',h:3,m:wf('end',{p:P_,c:C})};
+  if(v.k==='g')return {k:'Präteritum -te',h:0,m:wf('mx',{i:I,c:C})};
+  if(v.k==='s')return {k:'Stammform',h:1,m:wf('st',{i:I,c:C})};return null}
+ if(t==='pres'){var inf=nuc(v.i.replace(/e?n$/,'')),er=nuc(alts(v.p)[0]),chg=inf&&er&&inf!==er,un=nuc(w[0]);
+  if(pi!=null&&chg&&(pi===1||pi===2)&&un===inf)return {k:'Vokalwechsel',h:2,m:wf('vw',{i:I,c:C})};
+  if(pi!=null&&chg&&pi!==1&&pi!==2&&un===er)return {k:'Vokalwechsel',h:2,m:wf('nv',{c:C})};
+  return {k:'Endung',h:2,m:wf('end',{p:P_,c:C})}}
+ if(t==='fut1')return {k:'Futur',h:6,m:wf('fut',{c:C})};return null}
+function whyEN(v,t,pi,inp,list){var x=exact(inp),c=list[0],w=x.split(' '),I=E(v.i),C=E(c);var pt=alts(v.t).map(exact),pf=alts(v.f).map(exact);
+ if(t==='praet'){if(v.k!=='w'&&/ed$/.test(w[0]))return {k:'irregular',h:1,m:wf('en_irr',{i:I,c:C})};return null}
+ if(t==='perf'||t==='pqp'){var aw=w[0];if(t==='perf'&&pi!=null&&(aw==='has'||aw==='have')&&aw!==(pi===2?'has':'have'))return {k:'has/have',h:3,m:wf('en_has',{})};
+  var up=w[w.length-1];if(pf.indexOf(up)<0){if(pt.indexOf(up)>=0)return {k:'Participle',h:t==='perf'?3:4,m:wf('en_pp',{pp:E(alts(v.f)[0]),pt:E(up)})};if(v.k!=='w'&&/ed$/.test(up))return {k:'irregular',h:1,m:wf('en_irr',{i:I,c:E(alts(v.f)[0])})}}return null}
+ if(t==='pres'&&pi!=null){var s3=alts(v.p).map(exact);if(pi===2&&s3.indexOf(w[0])<0)return {k:'-s',h:2,m:wf('en_s',{c:C})};if(pi!==2&&s3.indexOf(w[0])>=0)return {k:'-s',h:2,m:wf('en_s2',{c:C})};return null}
+ if((t==='fut1'||t==='fut2')&&w[0]!=='will')return {k:'will',h:5,m:wf('en_will',{c:C})};return null}
+function whyBox(ws){var seen={};ws=ws.filter(function(z){if(!z||!z.m||seen[z.m])return false;seen[z.m]=1;return true});
+ return ws.map(function(z){return '<div class="why">💡 '+z.m+' <button class="lnk" data-hov="1" data-ht="'+z.h+'">'+(WHYT[lang]||WHYT.es).help+'</button></div>'}).join('')}
+function errAdd(tn,z){S.err=S.err||{};S.tag=S.tag||{};S.err[tn]=(S.err[tn]||0)+1;if(z&&z.k)S.tag[z.k]=(S.tag[z.k]||0)+1}
+function errLine(){var e=S.err||{},g=S.tag||{};var a=Object.keys(e).sort(function(x,y){return e[y]-e[x]}).map(function(k){return e[k]+'× '+k});if(!a.length)return '';
+ var b=Object.keys(g).sort(function(x,y){return g[y]-g[x]}).map(function(k){return g[k]+'× '+k});return '⚠ Fehler: '+a.join(', ')+(b.length?' ('+b.join(', ')+')':'')+'\n'}
+function mark(el,r){el.classList.add(r&&r.ok?'okI':'badI');el.disabled=true}
+function chk(){var l=L();if(S.done){S.i++;return step()}var it=S.q[S.i];var v=vOf(it);var msg='',good=true,notes=[],wrongs=[],ws=[];
+ if(S.mode==='stamm'){var T=tens.slice();var r=[];
+  for(var k=0;k<T.length;k++){var el=$('#f'+(k+1));if(!el.value.trim()){el.focus();return}}
+  for(k=0;k<T.length;k++){var el2=$('#f'+(k+1));var list=answersFor(v,T[k],it.pi);r[k]=judge(el2.value,list);mark(el2,r[k]);if(!r[k].ok){good=false;var z=why(v,T[k],it.pi,el2.value,list);ws.push(z);errAdd(TN[T[k]],z);wrongs.push(TN[T[k]]+': <b>'+PERS[it.pi][0]+' '+E(list.join(' / '))+'</b>')}else if(!r[k].exact)notes.push(r[k].a)}
+  msg=(wrongs.length?'<div class="forms">'+wrongs.join('<br>')+'</div>':'')+'<div class="forms muted">'+E(stamm(v))+'</div>'+whyBox(ws)}
+ else{var el1=$('#f1');if(!el1.value.trim()){el1.focus();return}var lst=S.mode==='sent'?it.a.split('|'):answersFor(v,it.t,it.pi);var r1=judge(el1.value,lst);mark(el1,r1);good=r1.ok;var t1=S.mode==='sent'?TNK[it.t]:it.t,z1=null;if(!good){z1=why(v,t1,S.mode==='sent'?null:it.pi,el1.value,lst);errAdd(S.mode==='sent'?it.t:TN[it.t],z1)}if(r1.ok&&!r1.exact)notes.push(r1.a);
+  msg='<div class="forms">'+(good?'':'<b>'+(S.mode==='conj'?PERS[it.pi][0]+' ':'')+E(lst.join(' / '))+'</b><br>')+'<span class="muted">'+E(stamm(v))+'</span></div>'+whyBox([z1])}
+ grade(v,good);S.done=true;
+ $('#fb').innerHTML='<div class="card '+(good?'ok':'bad')+'">'+(good?(notes.length?l.almost+' <b>'+E(notes.join(', '))+'</b>':l.correct):l.wrong)+msg+'</div>';$('#wb').textContent=l.next;$('#wb').focus()}
+function today(){var d=new Date();return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'}
+var LASTMSG='';
+function result(){var l=L();var hd=S.hard.join(', '),gd=S.good.join(', ');var mn={class:l.m_class,stamm:l.m_conj,conj:l.m_conj,sent:l.m_sent,hard:l.m_hard}[S.orig];
+ var msg=l.hello+' '+D.teacher+', '+l.did+'\n'+l.res+': '+S.ok+' / '+S.q.length+' · '+mn+' · '+today()+'\n\n'+(hd?'✗ '+l.hardL+': '+hd+'\n':'')+(gd?'✓ '+l.okL+': '+gd+'\n':'')+errLine()+'\n– '+D.name;LASTMSG=msg;
+ var C=lang==='ca'?{how:'Copia el resultat i envia\'l a '+E(D.teacher)+' per WhatsApp: toca el botó, obre el xat amb '+E(D.teacher)+' i enganxa.',copy:'Copia el missatge',copied:'Copiat! Ara enganxa\'l al xat amb ',tip:'Si el botó de WhatsApp no funciona (per exemple, si has obert la pàgina dins de WhatsApp): copia el missatge i enganxa\'l al xat amb ',alt:'Obre WhatsApp (alternativa)'}
+  :{how:'Envía tu resultado a '+E(D.teacher)+' por WhatsApp: toca el botón, abre el chat con '+E(D.teacher)+' y pega el mensaje.',copy:'Copiar el mensaje',copied:'¡Copiado! Ahora pégalo en el chat con ',tip:'Si el botón de WhatsApp no funciona (por ejemplo, si abriste la página dentro de WhatsApp): copia el mensaje y pégalo en el chat con ',alt:'Abrir WhatsApp (alternativa)'};
+ $('#appB').innerHTML='<h1>'+l.done+'</h1><div class="card big">'+l.score+': '+S.ok+' / '+S.q.length+(hd?'<div class="muted">'+l.hardL+': '+E(hd)+'</div>':'')+'</div>'+
+ '<div class="card info" style="margin-top:14px">'+C.how+'</div><button class="btn p" data-copy="1" id="cpb">📋 '+C.copy+'</button>'+
+ '<textarea id="msgbox" readonly style="width:100%;margin-top:8px;font-size:13px;padding:8px;border:1px solid #e1e2df;min-height:110px">'+E(msg)+'</textarea>'+'<button class="btn" data-start="'+S.orig+'">'+l.repeat+'</button><button class="btn" data-menu="1">'+l.menu+'</button>';S._C=C;SH.done(LASTMSG,'appB')}
+function copyMsg(){var C=S._C;var done=function(){$('#cpb').textContent='✓ '+C.copied+D.teacher;$('#cpb').classList.add('ok')};
+ var fb=function(){var t=$('#msgbox');t.removeAttribute('readonly');t.focus();t.select();t.setSelectionRange(0,99999);var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.setAttribute('readonly','');if(ok)done()};
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(LASTMSG).then(done,fb)}else fb()}catch(e){fb()}}
+document.addEventListener('click',function(e){if(SH.cur!=='B')return;var b=e.target.closest('[data-len],[data-hov],[data-hx],[data-tens],[data-copy],[data-start],[data-pers],[data-lang],[data-lvl],[data-menu],[data-cls],[data-chk],[data-nx],[data-k],[data-help]');if(!b)return;var d=b.dataset;
+ if(d.k){var a=document.activeElement&&document.activeElement.tagName==='INPUT'?document.activeElement:(window._lastIn||$('#f1'));if(a&&!a.disabled){var p=a.selectionStart||a.value.length;a.value=a.value.slice(0,p)+d.k+a.value.slice(a.selectionEnd||p);a.focus();a.setSelectionRange(p+1,p+1)}return}
+ if(d.hov){var o=document.createElement('div');o.id='hov';o.innerHTML='<div class="hovb"><div class="hovh"><button class="hback" data-hx="1">← '+(lang==='ca'?'Tornar':'Volver')+'</button><b>'+L().help+'</b><button class="hx" data-hx="1" aria-label="cerrar">✕</button></div><div class="card info hlp">'+L().helpT+'</div><button class="btn p" data-hx="1">'+(lang==='ca'?'Tornar a l\'exercici':'Volver al ejercicio')+'</button></div>';document.body.appendChild(o);if(d.ht!=null){var dd=o.querySelectorAll('details.hd')[+d.ht];if(dd){dd.open=true;setTimeout(function(){dd.scrollIntoView({block:'start'})},30)}}return}if(d.hx){var h=$('#hov');if(h)h.remove();var f=window._lastIn;if(f&&!f.disabled)try{f.focus()}catch(x){}return}if(d.copy){copyMsg();return}if(d.tens){var i=tens.indexOf(d.tens);if(i>=0){if(tens.length>1)tens.splice(i,1)}else tens.push(d.tens);tens=ALLT.filter(function(x){return tens.indexOf(x)>=0});PREF.tens=tens;sv();menu();return}if(d.len){rlen=+d.len;PREF.len=rlen;sv();menu();return}if(d.pers){pers=d.pers;PREF.pers=pers;sv();menu()}else if(d.lang){lang=d.lang;PREF.lang=lang;sv();menu()}else if(d.lvl){lvl=d.lvl;PREF.lvl=lvl;sv();menu()}else if(d.start)start(d.start);else if(d.menu)menu();else if(d.cls)cls(d.cls);else if(d.chk)chk();else if(d.nx){S.i++;step()}
+ else if(d.help){var h=$('#help');h.innerHTML=h.innerHTML?'':'<div class="card info hlp">'+L().helpT+'</div>'}});
+document.addEventListener('change',function(e){if(SH.cur!=='B')return;if(e.target.id==='vgsel'){vg=e.target.value;PREF.vg=vg;sv();menu()}});
+document.addEventListener('mousedown',function(e){if(SH.cur==='B'&&e.target.closest('[data-k]'))e.preventDefault()});
+document.addEventListener('focusin',function(e){if(e.target.tagName==='INPUT')window._lastIn=e.target});
+document.addEventListener('keydown',function(e){if(SH.cur!=='B'||e.key!=='Enter'||!S)return;e.preventDefault();enterKey()});
+function enterKey(){if(!S)return;if(S.mode==='class'){if(S.done){S.i++;step()}return}
+ var ins=[].slice.call(document.querySelectorAll('input[type=text]:not([disabled])'));var cur=ins.indexOf(document.activeElement);if(cur<0&&window._lastIn)cur=ins.indexOf(window._lastIn);
+ if(!S.done&&cur>=0&&cur<ins.length-1&&!ins[cur+1].value){ins[cur+1].focus();return}chk()}
+
+SH.apps.B={show:function(){menu()},ok:function(){var l=L();return S&&S.done?l.next:l.check}};
+})();
+if(DATA.K)(function(){var D=DATA.K;
+var LL={
+ca:{hi:'Hola',play:'Juguem! ▶',more:'Una altra! ▶',home:'← Inici',album:'Els meus adhesius',of:'de',ask1:'Què vol dir?',ask2:'Com es diu en anglès?',ask3:'Escriu-ho en anglès!',pairs:'Uneix les parelles!',
+ yes:['Molt bé!','Fantàstic!','Genial!','Ben fet!','Perfecte!'],no:'Gairebé! Aquesta és la bona.',done:'Molt bé',newS:'Un adhesiu nou per al teu àlbum!',
+ par:'Per a la família',parT:'Copieu el resultat i envieu-lo a '+D.teacher+' per WhatsApp.',copy:'Copiar el missatge',
+ did:'he practicat vocabulari.',res:'Resultat',words:'paraules',hard:'Difícils',good:'Bé',st:'Adhesius'},
+es:{hi:'Hola',play:'¡A jugar! ▶',more:'¡Otra! ▶',home:'← Inicio',album:'Mis pegatinas',of:'de',ask1:'¿Qué significa?',ask2:'¿Cómo se dice en inglés?',ask3:'¡Escríbelo en inglés!',pairs:'¡Une las parejas!',
+ yes:['¡Muy bien!','¡Fantástico!','¡Genial!','¡Bien hecho!','¡Perfecto!'],no:'¡Casi! Esta es la buena.',done:'¡Muy bien',newS:'¡Una pegatina nueva para tu álbum!',
+ par:'Para la familia',parT:'Copiad el resultado y enviádselo a '+D.teacher+' por WhatsApp.',copy:'Copiar el mensaje',
+ did:'he practicado vocabulario.',res:'Resultado',words:'palabras',hard:'Difíciles',good:'Bien',st:'Pegatinas'}};
+var l=LL[D.lang]||LL.ca;document.body.classList.add('kids');
+var STK=['🐼','🦊','🐨','🐯','🦁','🐸','🐵','🐧','🦉','🐢','🐙','🦄','🐰','🐻','🐱','🐶','🐹','🦋','🐞','🐝','🐬','🐳','🦒','🐘','🦓','🦔','🦦','🦩','🐿️','🦜'];
+var K='repas-kids-'+D.id,ST={P:{},n:0,r:0};try{var x=JSON.parse(localStorage.getItem(K)||'null');if(x)ST=x}catch(e){}
+function sv(){try{localStorage.setItem(K,JSON.stringify(ST))}catch(e){}}
+function E(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function tr(m){var p=String(m||'').split(' / ');if(p.length<2)return p[0]||'';return D.lang==='es'?p[0]:p.slice(1).join(' / ')}
+function show(t){return String(t).replace(/^to\s+/i,'')}
+var W=D.words.filter(function(w){return w.m}).map(function(w){return {t:w.t,s:show(w.t),m:tr(w.m),e:w.e||'',dm:(w.dm||[]).map(tr),dt:(w.dt||[]).map(show)}});
+function box(t){return (ST.P[t]||{}).b||0}
+var ROOT=document.getElementById('appK');
+var PANDA='<svg class="kpanda bob" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="22" cy="30" rx="16" ry="17" fill="#c4481f"/><ellipse cx="98" cy="30" rx="16" ry="17" fill="#c4481f"/><ellipse cx="22" cy="31" rx="9" ry="10" fill="#fff4ea"/><ellipse cx="98" cy="31" rx="9" ry="10" fill="#fff4ea"/>'+
+ '<ellipse cx="60" cy="62" rx="50" ry="42" fill="#e0662d"/><ellipse cx="42" cy="48" rx="9" ry="6" fill="#fff4ea"/><ellipse cx="78" cy="48" rx="9" ry="6" fill="#fff4ea"/>'+
+ '<path d="M38 60 q-6 14 -2 24 q8-6 10-20z" fill="#7d2e12"/><path d="M82 60 q6 14 2 24 q-8-6 -10-20z" fill="#7d2e12"/>'+
+ '<ellipse cx="60" cy="80" rx="24" ry="17" fill="#fff4ea"/><circle cx="43" cy="62" r="6" fill="#2b1a12"/><circle cx="77" cy="62" r="6" fill="#2b1a12"/><circle cx="45" cy="60" r="2" fill="#fff"/><circle cx="79" cy="60" r="2" fill="#fff"/>'+
+ '<ellipse cx="60" cy="74" rx="7" ry="5" fill="#2b1a12"/><path d="M52 83 q8 8 16 0" stroke="#2b1a12" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="34" cy="76" r="5" fill="#f4a07a" opacity=".6"/><circle cx="86" cy="76" r="5" fill="#f4a07a" opacity=".6"/></svg>';
+/* Stimme (nur wenn Franz sie eingeschaltet hat) */
+var HASV=!!window.speechSynthesis&&!!D.tts,VOICE=null;
+function vlang(){return D.src==='de'?'de-DE':(D.accent==='us'?'en-US':'en-GB')}
+function pickV(){if(!HASV)return;var lg=vlang();var vs=speechSynthesis.getVoices().filter(function(v){return v.lang.replace('_','-')===lg});VOICE=vs.filter(function(v){return /premium|enhanced|natural|neural|siri/i.test(v.name)})[0]||vs[0]||null}
+if(HASV){pickV();speechSynthesis.onvoiceschanged=pickV}
+function say(t){if(!HASV)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=vlang();if(VOICE)u.voice=VOICE;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+var S=null,LAST='';
+function home(){S=null;var n=ST.n%STK.length,full=Math.floor(ST.n/STK.length);
+ ROOT.innerHTML='<div class="kh">'+PANDA+'<h1>'+l.hi+', '+E(D.name)+'!</h1></div><i data-start hidden></i>'+
+ '<button class="kplay" data-kplay="1">'+l.play+'</button>'+
+ '<div class="kalb"><h2>'+l.album+'<span>'+(full?STK.length:n)+' '+l.of+' '+STK.length+(full>1?' · ×'+full:'')+'</span></h2><div class="kgrid">'+
+ STK.map(function(s,i){var got=full?true:i<n;return '<div class="kst'+(got?'':' e')+'">'+(got?s:'?')+'</div>'}).join('')+'</div></div>'}
+function pick(n){return shuf(W).sort(function(a,b){return box(a.t)-box(b.t)}).slice(0,n)}
+function canLet(w){return /^[a-z]{3,10}$/i.test(w.s)}
+function modeFor(w){var b=box(w.t);if(b>=2&&canLet(w))return 3;if(b>=1)return 2;return Math.random()<.5?1:2}
+function start(){var n=Math.min(5,W.length);var q=pick(3);var rest=shuf(W.filter(function(w){return q.indexOf(w)<0&&box(w.t)>=1})).sort(function(a,b){return (box(b.t)>=2)-(box(a.t)>=2)});q=q.concat(rest.slice(0,n-q.length));if(q.length<n)q=q.concat(pick(W.length).filter(function(w){return q.indexOf(w)<0}).slice(0,n-q.length));q=shuf(q);S={q:q.map(function(w){return {w:w,d:modeFor(w)}}),i:0,first:{},bad:[],good:[]};step()}
+function opts(it){var w=it.w,cor=it.d===1?w.m:w.s;var seen={};seen[cor.toLowerCase()]=1;
+ var others=W.filter(function(x){return x.t!==w.t&&x.m.toLowerCase()!==w.m.toLowerCase()&&x.s.toLowerCase()!==w.s.toLowerCase()});
+ var pool=shuf(it.d===1?w.dm:w.dt).concat(shuf(others.map(function(x){return it.d===1?x.m:x.s})));var o=[];
+ pool.forEach(function(p){var k=String(p).toLowerCase();if(o.length<2&&p&&!seen[k]){seen[k]=1;o.push(p)}});
+ return shuf([{l:cor,ok:true}].concat(o.map(function(p){return {l:p,ok:false}})))}
+function dots(){var n=S.q.length,d=Object.keys(S.first).length;var h='';for(var i=0;i<Math.min(n,5);i++)h+='<i class="'+(i<Math.min(d,5)?'d':'')+'"></i>';return '<div class="kdots">'+h+'</div>'}
+function step(){if(S.i>=S.q.length){if(!S.pd&&pairsOK())return pairs();return result()}var it=S.q[S.i],w=it.w;S.lock=false;if(it.d===3)return letters(it);S.o=opts(it);
+ var card=it.d===1?'<div class="ask">'+l.ask1+'</div><div class="wd">'+E(w.s)+'</div>'+(HASV?'<button class="sp" data-ksay="'+E(w.s)+'">🔊</button>':'')+'<div class="em" id="kem"></div>'
+  :'<div class="ask">'+l.ask2+'</div>'+(w.e?'<div class="em">'+E(w.e)+'</div>':'')+'<div class="wd" style="font-size:30px">'+E(w.m)+'</div>';
+ ROOT.innerHTML='<div class="ktop"><button class="khome" data-khome="1">'+l.home+'</button>'+dots()+'</div><div class="kq">'+card+'</div>'+
+  S.o.map(function(o,k){return '<button class="kopt" id="ko'+k+'" data-kopt="'+k+'">'+E(o.l)+'</button>'}).join('')+'<div class="kmsg" id="kmsg"></div>';
+ if(it.d===1&&HASV)setTimeout(function(){say(w.s)},300)}
+function answer(k){if(S.lock)return;S.lock=true;var it=S.q[S.i],w=it.w,good=S.o[k].ok;
+ S.o.forEach(function(o,j){var b=document.getElementById('ko'+j);if(o.ok)b.classList.add('ok');else if(j===k)b.classList.add('no')});
+ var em=document.getElementById('kem');if(em&&w.e)em.textContent=w.e;
+ if(it.d===2&&HASV)say(w.s);done(it,good)}
+function done(it,good){var w=it.w;if(!(w.t in S.first)){S.first[w.t]=good;var p=ST.P[w.t]=ST.P[w.t]||{b:0};p.b=good?Math.min(4,(p.b||0)+1):0;sv();(good?S.good:S.bad).push(w.t)}
+ var m=document.getElementById('kmsg');m.className='kmsg '+(good?'ok':'no');m.textContent=good?l.yes[Math.floor(Math.random()*l.yes.length)]:l.no;
+ if(!good)S.q.push({w:w,d:it.d===3?2:it.d});
+ setTimeout(function(){S.i++;step()},good?1100:2400)}
+/* Buchstaben legen */
+function letters(it){var w=it.w,tg=w.s.toLowerCase();var a=tg.split(''),t;var n=0;do{t=shuf(a);n++}while(t.join('')===tg&&n<20);
+ S.L={tg:tg,tiles:t.map(function(c){return {c:c,u:false}}),sl:[]};
+ ROOT.innerHTML='<div class="ktop"><button class="khome" data-khome="1">'+l.home+'</button>'+dots()+'</div><div class="kq"><div class="ask">'+l.ask3+'</div>'+(w.e?'<div class="em">'+E(w.e)+'</div>':'')+'<div class="wd" style="font-size:30px">'+E(w.m)+'</div></div><div class="kslots'+(tg.length>7?' sm':'')+'" id="kslots"></div><div class="ktiles" id="ktiles"></div><div class="kmsg" id="kmsg"></div>';drawL()}
+function drawL(){var L=S.L;var h='';for(var i=0;i<L.tg.length;i++){var x=L.sl[i];h+='<div class="kslot'+(x!=null?' f':'')+'" data-kslot="'+i+'">'+(x!=null?E(L.tiles[x].c):'')+'</div>'}document.getElementById('kslots').innerHTML=h;
+ document.getElementById('ktiles').innerHTML=L.tiles.map(function(t,i){return '<button class="ktile'+(t.u?' u':'')+'" data-ktile="'+i+'">'+E(t.c)+'</button>'}).join('')}
+function tile(i){var L=S.L;if(S.lock||L.tiles[i].u)return;L.tiles[i].u=true;L.sl.push(i);drawL();if(L.sl.length===L.tg.length){S.lock=true;var word=L.sl.map(function(x){return L.tiles[x].c}).join('');var good=word===L.tg;var el=document.getElementById('kslots');el.classList.add(good?'ok':'no');
+  if(!good)setTimeout(function(){el.innerHTML=L.tg.split('').map(function(c){return '<div class="kslot f">'+E(c)+'</div>'}).join('');el.classList.remove('no');el.classList.add('ok')},700);done(S.q[S.i],good)}}
+function unslot(i){var L=S.L;if(S.lock||i>=L.sl.length)return;var rm=L.sl.splice(i);rm.forEach(function(x){L.tiles[x].u=false});drawL()}
+/* Paare */
+function pairsOK(){if(ST.r%2!==1)return false;var seen={},em={},c=0;S.q.forEach(function(it){var w=it.w;if(w.e&&!seen[w.t]&&!em[w.e]){seen[w.t]=1;em[w.e]=1;c++}});return c>=3}
+function pairs(){S.pd=true;var seen={},em={},ws=[];S.q.forEach(function(it){var w=it.w;if(ws.length<4&&w.e&&!seen[w.t]&&!em[w.e]){seen[w.t]=1;em[w.e]=1;ws.push(w)}});
+ S.P={ws:ws,sel:null,ok:0};var L1=shuf(ws.map(function(w,i){return i})),L2=shuf(ws.map(function(w,i){return i}));
+ ROOT.innerHTML='<div class="ktop"><button class="khome" data-khome="1">'+l.home+'</button><span></span></div><div class="kh"><h1 style="font-size:26px">'+l.pairs+'</h1></div><div class="kpairs">'+L1.map(function(i,r){return '<button class="kp" data-kpw="'+i+'">'+E(ws[i].s)+'</button><button class="kp em" data-kpe="'+L2[r]+'">'+E(ws[L2[r]].e)+'</button>'}).join('')+'</div><div class="kmsg" id="kmsg"></div>'}
+function pw(i){var P=S.P;var b=ROOT.querySelector('[data-kpw="'+i+'"]');if(b.classList.contains('ok'))return;[].forEach.call(ROOT.querySelectorAll('[data-kpw]'),function(x){x.classList.remove('sel')});b.classList.add('sel');P.sel=i}
+function pe(i){var P=S.P;var b=ROOT.querySelector('[data-kpe="'+i+'"]');if(b.classList.contains('ok')||P.sel==null)return;var a=ROOT.querySelector('[data-kpw="'+P.sel+'"]');
+ if(P.sel===i){a.classList.remove('sel');a.classList.add('ok');b.classList.add('ok');P.ok++;P.sel=null;if(P.ok===P.ws.length){var m=document.getElementById('kmsg');m.className='kmsg ok';m.textContent=l.yes[Math.floor(Math.random()*l.yes.length)];setTimeout(result,1000)}}
+ else{b.classList.add('no');setTimeout(function(){b.classList.remove('no')},500)}}
+function today(){var d=new Date();return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'}
+function confetti(){var c=document.createElement('div');c.className='kconf';var col=['#ef6c2f','#f7b733','#3d9a57','#4a90d9','#e05a8a','#9b59b6'];var h='';
+ for(var i=0;i<60;i++)h+='<i style="left:'+(Math.random()*100)+'%;background:'+col[i%col.length]+';animation-duration:'+(1.8+Math.random()*1.8)+'s;animation-delay:'+(Math.random()*.6)+'s"></i>';
+ c.innerHTML=h;document.body.appendChild(c);setTimeout(function(){c.remove()},4500)}
+function result(){var nb=S.bad.length;var stars=nb===0?3:nb<=2?2:1;var stk=STK[ST.n%STK.length];ST.n++;ST.r++;sv();
+ var got=Math.min(ST.n,STK.length);
+ LAST=l.hi+' '+D.teacher+', '+l.did+'\n'+l.res+': '+'⭐'.repeat(stars)+' · '+S.good.length+' / '+(S.good.length+S.bad.length)+' · '+today()+'\n\n'+(S.bad.length?'✗ '+l.hard+': '+S.bad.join(', ')+'\n':'')+(S.good.length?'✓ '+l.good+': '+S.good.join(', ')+'\n':'')+'\n'+l.st+': '+got+' '+l.of+' '+STK.length+'\n– '+D.name;
+ ROOT.innerHTML='<div class="kh">'+PANDA+'<h1>'+l.done+', '+E(D.name)+'!</h1><div class="kstars">'+'⭐'.repeat(stars)+'</div><div class="kbig">'+stk+'</div><div class="knew">'+l.newS+'</div></div>'+
+  '<button class="kplay" data-kplay="1">'+l.more+'</button><button class="kplay alt" data-khome="1">'+l.home+'</button>'+
+  '<details class="kpar"><summary>👪 '+l.par+'</summary><div style="margin-top:6px">'+l.parT+'</div><button class="btn p" id="kcpb" data-kcopy="1">📋 '+l.copy+'</button><textarea id="kmsgbox" readonly>'+E(LAST)+'</textarea></details>';
+ SH.done(LAST,ROOT);confetti()}
+document.addEventListener('click',function(e){if(SH.cur!=='K')return;var b=e.target.closest('[data-kplay],[data-khome],[data-kopt],[data-ksay],[data-kcopy],[data-ktile],[data-kslot],[data-kpw],[data-kpe]');if(!b)return;var d=b.dataset;
+ if(d.ktile!=null){tile(+d.ktile);return}if(d.kslot!=null){unslot(+d.kslot);return}if(d.kpw!=null){pw(+d.kpw);return}if(d.kpe!=null){pe(+d.kpe);return}
+ if(d.kplay)start();else if(d.khome)home();else if(d.kopt!=null)answer(+d.kopt);else if(d.ksay!=null)say(d.ksay);else if(d.kcopy)SH.copy(LAST,document.getElementById('kcpb'),document.getElementById('kmsgbox'))});
+SH.apps.K={show:function(){home()}};
+})();
+
+if(DATA.X)(function(){var D=DATA.X;
+var LL={es:{title:'Expresiones',sub:'expresiones',learned:'dominadas',all:'Todos los temas',topic:'Tema',practice:'Practicar',hard:'Expresiones difíciles',back:'← Menú',next:'Siguiente',check:'Comprobar',
+ ask1:'¿Qué dirías?',ask2:'Ordena la frase',ask3:'Completa la frase',correct:'¡Correcto!',wrong:'La frase correcta:',undo:'⌫ Borrar',
+ done:'¡Terminado!',score:'Resultado',repeat:'Otra ronda',menu:'Menú',hello:'Hola',did:'he practicado expresiones.',res:'Resultado',hardL:'Difíciles',okL:'Bien',noHard:'Todavía no hay expresiones difíciles. ¡Bien!',hardList:'Difíciles:'},
+ ca:{title:'Expressions',sub:'expressions',learned:'dominades',all:'Tots els temes',topic:'Tema',practice:'Practicar',hard:'Expressions difícils',back:'← Menú',next:'Següent',check:'Comprova',
+ ask1:'Què diries?',ask2:'Ordena la frase',ask3:'Completa la frase',correct:'Correcte!',wrong:'La frase correcta:',undo:'⌫ Esborrar',
+ done:'Fet!',score:'Resultat',repeat:'Una altra ronda',menu:'Menú',hello:'Hola',did:'he practicat expressions.',res:'Resultat',hardL:'Difícils',okL:'Bé',noHard:'Encara no hi ha expressions difícils. Molt bé!',hardList:'Difícils:'}};
+var l=LL[D.lang]||LL.es;
+var K='repas-expr-'+D.id,P={},PREF={};try{P=JSON.parse(localStorage.getItem(K)||'{}');PREF=JSON.parse(localStorage.getItem(K+'-pref')||'{}')}catch(e){}
+function sv(){try{localStorage.setItem(K,JSON.stringify(P));localStorage.setItem(K+'-pref',JSON.stringify(PREF))}catch(e){}}
+var ROOT=document.getElementById('appX');function $(s){return ROOT.querySelector(s)}
+function E(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+var PH=D.ph;function box(p){return (P[p.p]||{}).b||0}
+var sec=PREF.sec==null?'all':String(PREF.sec);
+function pool(){return PH.filter(function(p){return sec==='all'||String(p.s)===sec})}
+function toks(s){return s.match(/\[[^\]]*\][^\s]*|\S+/g)||[]}
+function modeFor(p){var b=box(p);if(b>=2)return 3;if(b>=1)return toks(p.p).length<=14?2:3;return 1}
+var S=null,LAST='';
+function menu(){S=null;var pv=pool();var learned=pv.filter(function(p){return box(p)>=3}).length;var secsIn=[];PH.forEach(function(p){if(secsIn.indexOf(p.s)<0)secsIn.push(p.s)});
+ if(sec!=='all'&&secsIn.indexOf(+sec)<0){sec='all'}
+ ROOT.innerHTML=(SH.both?'<button class="lnk" data-home="1">← '+SH.t('home')+'</button>':'')+'<h1>'+E(l.title)+' · '+E(D.name)+'</h1><div class="sub">'+pv.length+' '+l.sub+' · '+learned+' '+l.learned+'</div>'+
+ '<div class="dots">'+pv.map(function(p){return '<i class="b'+Math.min(3,box(p))+'"></i>'}).join('')+'</div>'+
+ (secsIn.length>1?'<div class="lbl">'+l.topic+'</div><select id="xsec" class="xsel"><option value="all">'+l.all+'</option>'+secsIn.map(function(i){return '<option value="'+i+'" '+(sec===String(i)?'selected':'')+'>'+E(D.secs[i])+'</option>'}).join('')+'</select>':'')+
+ '<div class="card"><button class="btn p" data-xstart="1">'+l.practice+'</button><button class="btn" data-xhard="1">'+l.hard+'</button></div><div id="xinfo"></div>'}
+function start(hard){var pv=pool();var q;
+ if(hard){q=shuf(pv.filter(function(p){return P[p.p]&&box(p)<=1})).slice(0,10);if(!q.length){$('#xinfo').innerHTML='<div class="card info">'+l.noHard+'</div>';return}}
+ else q=SR.pick(pv,function(p){return p.p},10,P);
+ if(!q.length)return;S={q:q.map(function(p){return {p:p,d:hard?1:modeFor(p)}}),i:0,ok:0,bad:[],good:[]};step()}
+function head(){return '<div class="tb"><button class="lnk" data-xmenu="1">'+l.back+'</button><span class="muted">'+(S.i+1)+' / '+S.q.length+'</span><span></span></div><div class="bar"><i style="width:'+(S.i/S.q.length*100)+'%"></i></div>'}
+function sitCard(p,ask){return '<div class="card"><div class="tag">'+ask+'</div><div class="xsit">'+E(p.w)+'</div></div>'}
+function step(){if(S.i>=S.q.length)return result();var it=S.q[S.i],p=it.p;S.done=false;
+ if(it.d===1){var others=PH.filter(function(x){return x.s===p.s&&x.p!==p.p&&x.w!==p.w});var o=[shuf(p.x)[0]];
+  if(others.length&&Math.random()<.6)o.push(shuf(others)[0].p);else o.push(p.x.filter(function(x){return x!==o[0]})[0]);
+  S.o=shuf([{l:p.p,ok:true}].concat(o.filter(Boolean).map(function(x){return {l:x,ok:false}})));
+  ROOT.innerHTML=head()+sitCard(p,l.ask1)+S.o.map(function(o,k){return '<button class="btn xo" id="xo'+k+'" data-xo="'+k+'">'+E(o.l)+'</button>'}).join('')+'<div id="xfb"></div>'}
+ else if(it.d===2){var t=toks(p.p),idx=t.map(function(w,i){return i}),sh,n=0;do{sh=shuf(idx);n++}while(sh.join()===idx.join()&&n<20);
+  S.T={t:t,sh:sh,sel:[]};ROOT.innerHTML=head()+sitCard(p,l.ask2)+'<div class="xline" id="xline"></div><div class="xtiles" id="xtiles"></div><div class="row" id="xrow"><button class="btn" data-xundo="1">'+l.undo+'</button><button class="btn p" id="xchk" data-xchk="1" disabled>'+l.check+'</button></div><div id="xfb"></div>';drawT()}
+ else{var g=p.g,i=p.p.indexOf(g);ROOT.innerHTML=head()+sitCard(p,l.ask3)+'<div class="card xgap">'+E(p.p.slice(0,i))+'<span class="gap">&nbsp;</span>'+E(p.p.slice(i+g.length))+'</div><input type="text" id="xin" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" enterkeyhint="done"><button class="btn p" id="xchk" data-xchk="1">'+l.check+'</button><div id="xfb"></div>';setTimeout(function(){var f=$('#xin');if(f)f.focus()},50)}}
+function drawT(){var T=S.T;$('#xline').innerHTML=T.sel.length?T.sel.map(function(i,k){return '<button class="xt on" data-xun="'+k+'">'+E(T.t[i])+'</button>'}).join(''):'<span class="muted">…</span>';
+ $('#xtiles').innerHTML=T.sh.map(function(i){return T.sel.indexOf(i)>=0?'':'<button class="xt" data-xt="'+i+'">'+E(T.t[i])+'</button>'}).join('');var c=$('#xchk');if(c)c.disabled=T.sel.length!==T.t.length}
+function norm(s){return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').replace(/^[\s.,!?;:]+|[\s.,!?;:]+$/g,'').trim()}
+function grade(p,good){P[p.p]=SR.upd(P[p.p],good);sv();if(good){S.ok++;S.good.push(p.p)}else S.bad.push(p.p)}
+function fb(p,good){var bold=E(p.p).replace(E(p.g),'<b>'+E(p.g)+'</b>');
+ $('#xfb').innerHTML='<div class="card '+(good?'ok':'bad')+'" style="margin-top:12px">'+(good?'<b>'+l.correct+'</b>':l.wrong)+'<div class="xfull">'+bold+'</div>'+(p.t?'<div class="why">💡 '+E(p.t)+'</div>':'')+'</div><button class="btn p" id="xnx" data-xnx="1">'+l.next+'</button>';
+ var c=$('#xchk');if(c)c.remove();var r=$('#xrow');if(r)r.remove();var b=$('#xnx');if(b)b.focus()}
+function pick(k){if(S.done)return;S.done=true;var p=S.q[S.i].p,good=S.o[k].ok;grade(p,good);S.o.forEach(function(o,j){var b=$('#xo'+j);b.disabled=true;if(o.ok)b.classList.add('ok');else if(j===k)b.classList.add('bad')});fb(p,good)}
+function chk(){if(S.done){S.i++;return step()}var it=S.q[S.i],p=it.p,good;
+ if(it.d===2){var T=S.T;if(T.sel.length!==T.t.length)return;good=T.sel.map(function(i){return T.t[i]}).join(' ')===T.t.join(' ');$('#xline').classList.add(good?'okl':'badl');[].forEach.call(ROOT.querySelectorAll('.xt'),function(b){b.disabled=true})}
+ else if(it.d===3){var el=$('#xin');if(!el.value.trim()){el.focus();return}good=norm(el.value)===norm(p.g);el.classList.add(good?'okI':'badI');el.disabled=true}
+ else return;
+ S.done=true;grade(p,good);fb(p,good)}
+function today(){var d=new Date();return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'}
+function result(){var h=S.bad.join(' | '),g=S.good.join(' | ');
+ var msg=l.hello+' '+D.teacher+', '+l.did+'\n'+l.res+': '+S.ok+' / '+S.q.length+' · '+today()+'\n\n'+(h?'✗ '+l.hardL+': '+h+'\n':'')+(g?'✓ '+l.okL+': '+g+'\n':'')+'\n– '+D.name;LAST=msg;var C=SH.copyT();
+ ROOT.innerHTML='<h1>'+l.done+'</h1><div class="card big">'+l.score+': '+S.ok+' / '+S.q.length+'</div>'+(S.bad.length?'<div class="card"><div class="tag">'+l.hardList+'</div>'+S.bad.map(function(x){return '<div class="xfull">'+E(x)+'</div>'}).join('')+'</div>':'')+
+ '<div class="card info" style="margin-top:14px">'+C.how+'</div><button class="btn p" data-xcopy="1" id="xcpb">📋 '+C.copy+'</button>'+
+ '<textarea id="xmsg" readonly style="width:100%;margin-top:8px;font-size:13px;padding:8px;border:1px solid #e1e2df;min-height:110px">'+E(msg)+'</textarea>'+
+ '<button class="btn" data-xstart="1">'+l.repeat+'</button><button class="btn" data-xmenu="1">'+l.menu+'</button>';SH.done(LAST,ROOT)}
+document.addEventListener('click',function(e){if(SH.cur!=='X')return;var b=e.target.closest('[data-xstart],[data-xhard],[data-xmenu],[data-xo],[data-xt],[data-xun],[data-xundo],[data-xchk],[data-xnx],[data-xcopy]');if(!b||b.disabled)return;var d=b.dataset;
+ if(d.xstart)start(false);else if(d.xhard)start(true);else if(d.xmenu)menu();else if(d.xo!=null)pick(+d.xo);
+ else if(d.xt!=null){if(S.done)return;S.T.sel.push(+d.xt);drawT()}else if(d.xun!=null){if(S.done)return;S.T.sel.splice(+d.xun,1);drawT()}else if(d.xundo){if(S.done)return;S.T.sel.pop();drawT()}
+ else if(d.xchk)chk();else if(d.xnx){S.i++;step()}else if(d.xcopy)SH.copy(LAST,$('#xcpb'),$('#xmsg'))});
+document.addEventListener('change',function(e){if(SH.cur!=='X')return;if(e.target.id==='xsec'){sec=e.target.value;PREF.sec=sec;sv();menu()}});
+document.addEventListener('keydown',function(e){if(SH.cur!=='X'||e.key!=='Enter'||!S)return;var it=S.q[S.i];if(!it)return;if(S.done){e.preventDefault();S.i++;step();return}if(it.d===3||it.d===2){e.preventDefault();chk()}});
+SH.apps.X={show:function(){menu()},ok:function(){return S&&S.done?l.next:l.check}};
+})();
+
+(function(){var mo=new MutationObserver(function(){if(SH._u)return;SH._u=1;setTimeout(function(){SH._u=0;shUpdate()},0)});
+ ['appV','appB','appK','appX','home'].forEach(function(id){mo.observe(document.getElementById(id),{childList:true,subtree:true})});
+ if(DATA.K)shGo('K');else if(SH.both)shGo(null);else shGo(DATA.V?'V':DATA.B?'B':'X')})();
+</script><script>SYNC.boot(function(){var s=document.createElement('script');s.textContent=document.getElementById('appmain').textContent;document.body.appendChild(s)});</script></body></html>
