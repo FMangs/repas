@@ -421,7 +421,7 @@ const SELF_HTML=(()=>{try{return '<!DOCTYPE html>\n'+document.documentElement.ou
    ========================================================= */
 const LS_KEY='repas.vault.v1';
 try{if(!localStorage.getItem(LS_KEY)&&localStorage.getItem('nachhilfe.vault.v1'))localStorage.setItem(LS_KEY,localStorage.getItem('nachhilfe.vault.v1'))}catch(e){}
-const APP_VERSION='2.0.4';
+const APP_VERSION='2.0.6';
 let DB=null,KEY=null,SALT=null;
 const state={sel:'heute',view:'schueler',id:null,weekStart:null,filters:{},msg:{},showInactive:false,studentTab:'protokoll',setTab:'allgemein'};
 
@@ -677,7 +677,7 @@ let LASTPW='';
 async function fidOffer(force){if(fidGet()||!LASTPW||!(await fidAvail()))return;if(!force&&localStorage.getItem('repas.fid.asked'))return;localStorage.setItem('repas.fid.asked','1');
   openModal(`<h2>Mit ${fidName()} entsperren?</h2><p>Dann öffnest du Repàs auf diesem Gerät mit ${fidName()} statt mit dem Passwort. Dein Passwort funktioniert weiterhin immer – zum Beispiel, wenn ${fidName()} einmal nicht klappt.</p><div class="err" id="fiderr"></div>
    <div class="modal-actions"><span class="grow"></span><button class="btn" id="mcan">Nicht jetzt</button><button class="btn primary" id="mok">${fidName()} einrichten</button></div>`);
-  $('#mcan').onclick=closeModal;$('#mok').onclick=async()=>{try{await fidSetup(LASTPW);closeModal();toast(fidName()+' eingerichtet');render()}catch(e){$('#fiderr').textContent=/noprf/.test(e.message)?`Dieses Gerät unterstützt das Entsperren mit ${fidName()} für Repàs leider nicht (iOS 18.4 oder neuer nötig). Das Passwort bleibt.`:'Hat nicht geklappt. Du kannst es später unter Einstellungen → Mac & iPhone noch einmal versuchen.'}}}
+  $('#mcan').onclick=closeModal;$('#mok').onclick=async()=>{try{await fidSetup(LASTPW);closeModal();toast(fidName()+' eingerichtet');render()}catch(e){$('#fiderr').textContent=/noprf/.test(e.message)?(IS_PHONE?`Dieses iPhone unterstützt das Entsperren mit ${fidName()} für Repàs leider nicht (iOS 18.4 oder neuer nötig). Das Passwort bleibt.`:`Der Schlüssel wurde an einem Ort gespeichert, der das für Repàs nicht kann – meist der iCloud-Schlüsselbund. In Chrome unter Einstellungen → Passwörter „Passkeys im iCloud-Schlüsselbund verwenden und speichern“ ausschalten und noch einmal ${fidName()} einrichten.`):'Hat nicht geklappt. Du kannst es später unter Einstellungen → Mac & iPhone noch einmal versuchen.'}}}
 
 /* ---------- 2.0: Handy-Ansicht ---------- */
 const MOB=()=>window.innerWidth<=760;
@@ -795,10 +795,18 @@ function showLock(msg){
       toast(FS_OK?'Eingerichtet. Lege jetzt oben deine Datendatei an.':'Eingerichtet.');
     }
   };
-  const fb=$('#fidb');if(fb)fb.onclick=async()=>{const err=$('#lerr');err.textContent='';try{const pw=await fidUnlock();$('#pw').value=pw;$('#pw').dataset.fid='1';$('#lf').requestSubmit()}catch(x){err.textContent=fidName()+' hat nicht geklappt – bitte das Passwort eingeben.'}};
+  const fb=$('#fidb');if(fb)fb.onclick=()=>fidTry(false);
+  if(fb&&FIDAUTO)setTimeout(()=>fidAuto(),250);
   if(!fb)setTimeout(()=>$('#pw')&&$('#pw').focus(),50);
 }
-function enterApp(){$('#lock').hidden=true;$('#lock').innerHTML='';$('#app').hidden=false;state.weekStart=mondayOf(T());if(!CLOUD&&SERVED&&DB.settings.cloud){CLOUD=Object.assign({ver:0},DB.settings.cloud);clSave()}setSaveStat('');render();setTimeout(clPull,1500);resetIdle();try{startPull();ghExpWarn()}catch(e){}}
+let FIDAUTO=true,FIDBUSY=false;
+async function fidTry(auto){if(FIDBUSY)return;const fb=$('#fidb'),err=$('#lerr');if(!fb||!err)return;FIDBUSY=true;err.textContent='';
+  try{const pw=await fidUnlock();$('#pw').value=pw;$('#pw').dataset.fid='1';$('#lf').requestSubmit()}
+  catch(x){if(!auto)err.textContent=fidName()+' hat nicht geklappt – bitte das Passwort eingeben.';else setTimeout(()=>$('#pw')&&$('#pw').focus(),50)}
+  finally{FIDBUSY=false}}
+function fidAuto(){if(!FIDAUTO||document.visibilityState!=='visible'||$('#lock').hidden||!$('#fidb'))return;FIDAUTO=false;fidTry(true)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('#fidb')&&!$('#lock').hidden){FIDAUTO=true;setTimeout(fidAuto,250)}});
+function enterApp(){FIDAUTO=true;$('#lock').hidden=true;$('#lock').innerHTML='';$('#app').hidden=false;state.weekStart=mondayOf(T());if(!CLOUD&&SERVED&&DB.settings.cloud){CLOUD=Object.assign({ver:0},DB.settings.cloud);clSave()}setSaveStat('');render();setTimeout(clPull,1500);resetIdle();try{startPull();ghExpWarn()}catch(e){}}
 let idleT=null;
 function resetIdle(){clearTimeout(idleT);if(!DB)return;const m=+DB.settings.autolockMin||0;if(m>0)idleT=setTimeout(async()=>{await autoBackup('lock');if(dirty)await doSave();showLock('Automatisch gesperrt.')},m*60000)}
 ['mousemove','keydown','click','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{if(DB)resetIdle()},{passive:true}));
@@ -3053,7 +3061,7 @@ const ACT={
      DB.settings[d.k]=e.code;save();render();toast('Taste: '+keyName(e.code))};document.addEventListener('keydown',h,true)},
  keyReset:d=>{DB.settings[d.k]=d.k==='shieldKey'?'Escape2':'';save();render()},
  go:d=>go(d.view,d.id),
- lock:async()=>{await autoBackup('lock');if(dirty)await doSave();showLock()},
+ lock:async()=>{await autoBackup('lock');if(dirty)await doSave();FIDAUTO=false;showLock()},
  lockRestore:lockRestore,
  newLesson:d=>{if(d.date&&d.sid){lessonWin(d.sid,d.date,d.time||'');return}const st=activeStudents();if(!st.length){alert('Bitte zuerst eine:n Schüler:in anlegen.');return}
    const cur=S(state.sel)?state.sel:(d.sid||st[0].id);let pick=null;
