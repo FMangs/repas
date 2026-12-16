@@ -358,6 +358,10 @@ body.teach #s-app{display:none!important}
 /* 2.0 mobile */
 .savestat{color:var(--red)}.savestat:empty{display:none}
 #mtab{display:none}
+.top .mpay{display:none}
+body.mob .top .btn.mpay{display:inline-flex;margin-left:auto}
+body.mob .top .savestat:empty{display:none}
+body.mob .top .tbtn[data-act=lock]{display:none}
 .mmore{display:flex;flex-direction:column;gap:8px}.mmore .btn{text-align:left;padding:12px 14px;font-size:15px}
 body.mob .tabs{overflow-x:auto;flex-wrap:nowrap}body.mob .tabs button{flex:0 0 auto}
 body.mob .top{padding:0 12px;padding-top:env(safe-area-inset-top);gap:8px}
@@ -386,7 +390,7 @@ body.mob #mtab{display:flex;flex-direction:row;height:auto;position:fixed;left:0
 #mtab button{all:unset;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:var(--muted);cursor:pointer;padding:2px 0}
 #mtab button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #mtab button.on{color:var(--ink)}
-#mtab button[data-t=pay]{color:var(--accent)}
+
 </style>
 </head>
 <body>
@@ -397,7 +401,7 @@ body.mob #mtab{display:flex;flex-direction:row;height:auto;position:fixed;left:0
     <nav id="nav"></nav>
     <span class="grow"></span>
     <button class="searchbtn" data-act="cmdk" title="Schnellsprung">Suchen ⌘K</button><button class="btn sm primary" data-act="newLesson">+ Stunde</button>
-    <button class="btn sm" data-act="newPayment">+ Zahlung</button>
+    <button class="btn sm" data-act="newPayment">+ Zahlung</button><button class="btn sm primary mpay" data-act="mtab" data-t="pay">+ Zahlung</button>
     <span class="vsep"></span>
     <button class="tbtn" id="setbtn" data-act="go" data-view="einstellungen">Einstellungen</button>
     <button class="tbtn" data-act="lock">Sperren</button>
@@ -417,7 +421,7 @@ const SELF_HTML=(()=>{try{return '<!DOCTYPE html>\n'+document.documentElement.ou
    ========================================================= */
 const LS_KEY='repas.vault.v1';
 try{if(!localStorage.getItem(LS_KEY)&&localStorage.getItem('nachhilfe.vault.v1'))localStorage.setItem(LS_KEY,localStorage.getItem('nachhilfe.vault.v1'))}catch(e){}
-const APP_VERSION='2.0.3';
+const APP_VERSION='2.0.4';
 let DB=null,KEY=null,SALT=null;
 const state={sel:'heute',view:'schueler',id:null,weekStart:null,filters:{},msg:{},showInactive:false,studentTab:'protokoll',setTab:'allgemein'};
 
@@ -679,9 +683,9 @@ async function fidOffer(force){if(fidGet()||!LASTPW||!(await fidAvail()))return;
 const MOB=()=>window.innerWidth<=760;
 let mobWas=null;window.addEventListener('resize',()=>{const m=MOB();if(m!==mobWas&&DB){mobWas=m;render()}});
 function mobBar(){const b=$('#mtab');if(!b)return;if(!DB||!MOB()){b.innerHTML='';return}
-  const on=k=>k==='heute'?(state.view==='schueler'&&state.sel==='heute'&&!state.mlist):k==='list'?(state.view==='schueler'&&(state.mlist||state.sel!=='heute')):k==='lernen'?state.view==='lernen':k==='mehr'?['einstellungen','geld','woche'].includes(state.view):false;
-  const I={heute:'<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',list:'<svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg>',lernen:'<svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 4h2"/><path d="M12 17v.01"/></svg>',pay:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',mehr:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>'};
-  b.innerHTML=[['heute','Heute'],['list','Schüler:innen'],['pay','Zahlung'],['lernen','App'],['mehr','Mehr']].map(([k,t])=>`<button class="${on(k)?'on':''}" data-act="mtab" data-t="${k}">${I[k]}<span>${t}</span></button>`).join('')}
+  const on=k=>k==='heute'?(state.view==='schueler'&&state.sel==='heute'&&!state.mlist):k==='list'?(state.view==='schueler'&&(state.mlist||state.sel!=='heute')):k==='lernen'?state.view==='lernen':k==='geld'?state.view==='geld':k==='mehr'?['einstellungen','woche'].includes(state.view):false;
+  const I={heute:'<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',list:'<svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg>',lernen:'<svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 4h2"/><path d="M12 17v.01"/></svg>',geld:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/></svg>',mehr:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>'};
+  b.innerHTML=[['heute','Heute'],['list','Schüler:innen'],['geld','Finanzen'],['lernen','App'],['mehr','Mehr']].map(([k,t])=>`<button class="${on(k)?'on':''}" data-act="mtab" data-t="${k}">${I[k]}<span>${t}</span></button>`).join('')}
 
 function save(noStamp){if(DB&&!noStamp){DB.settings.lastChange=new Date().toISOString();scheduleIdleBackup()}dirty=true;setSaveStat('Speichert …');clearTimeout(saveTimer);saveTimer=setTimeout(doSave,300)}
 /* ---------- Datendatei (Chrome: File System Access) ---------- */
@@ -3089,7 +3093,7 @@ const ACT={
  hintsAll:()=>{state.hintsAll=!state.hintsAll;render()},
  histAll:d=>{state.histAll=state.histAll||{};state.histAll[d.sid]=!state.histAll[d.sid];render()},
  aoNew:()=>aoNew(),
- mtab:d=>{const t=d.t;if(t==='pay'){ACT.newPayment({aid:state.view==='schueler'&&S(state.sel)?S(state.sel).accountId:''});return}if(t==='heute'){state.view='schueler';state.sel='heute';state.mlist=false}else if(t==='list'){state.view='schueler';state.mlist=true}else if(t==='lernen'){state.view='lernen'}else if(t==='mehr'){openModal(`<h3>Mehr</h3><div class="mmore">${[['geld','Finanzen'],['woche','Woche'],['einstellungen','Einstellungen']].map(([v,l])=>`<button class="btn" data-act="mmore" data-v="${v}">${l}</button>`).join('')}<button class="btn" data-act="lock">Sperren</button></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" data-act="mmore" data-v="">Schließen</button></div>`);return}render();window.scrollTo(0,0)},
+ mtab:d=>{const t=d.t;if(t==='pay'){ACT.newPayment({aid:state.view==='schueler'&&S(state.sel)?S(state.sel).accountId:''});return}if(t==='heute'){state.view='schueler';state.sel='heute';state.mlist=false}else if(t==='list'){state.view='schueler';state.mlist=true}else if(t==='lernen'){state.view='lernen'}else if(t==='geld'){state.view='geld'}else if(t==='mehr'){openModal(`<h3>Mehr</h3><div class="mmore">${[['woche','Woche'],['einstellungen','Einstellungen']].map(([v,l])=>`<button class="btn" data-act="mmore" data-v="${v}">${l}</button>`).join('')}<button class="btn" data-act="lock">Sperren</button></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" data-act="mmore" data-v="">Schließen</button></div>`);return}render();window.scrollTo(0,0)},
  mmore:d=>{closeModal();if(!d.v)return;state.view=d.v;if(d.v==='einstellungen')state.setTab='geraete';render();window.scrollTo(0,0)},
  mlist:()=>{state.mlist=true;render();window.scrollTo(0,0)},
  clSetup:()=>clSetup(),clSql:()=>sqlModal(false),clPhone:()=>phoneModal(),clNewVer:()=>newVersion(),
