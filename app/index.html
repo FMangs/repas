@@ -421,7 +421,7 @@ const SELF_HTML=(()=>{try{return '<!DOCTYPE html>\n'+document.documentElement.ou
    ========================================================= */
 const LS_KEY='repas.vault.v1';
 try{if(!localStorage.getItem(LS_KEY)&&localStorage.getItem('nachhilfe.vault.v1'))localStorage.setItem(LS_KEY,localStorage.getItem('nachhilfe.vault.v1'))}catch(e){}
-const APP_VERSION='2.0.6';
+const APP_VERSION='2.0.7';
 let DB=null,KEY=null,SALT=null;
 const state={sel:'heute',view:'schueler',id:null,weekStart:null,filters:{},msg:{},showInactive:false,studentTab:'protokoll',setTab:'allgemein'};
 
@@ -799,13 +799,13 @@ function showLock(msg){
   if(fb&&FIDAUTO)setTimeout(()=>fidAuto(),250);
   if(!fb)setTimeout(()=>$('#pw')&&$('#pw').focus(),50);
 }
-let FIDAUTO=true,FIDBUSY=false;
+let FIDAUTO=true,FIDBUSY=false,FIDLAST=0;
 async function fidTry(auto){if(FIDBUSY)return;const fb=$('#fidb'),err=$('#lerr');if(!fb||!err)return;FIDBUSY=true;err.textContent='';
   try{const pw=await fidUnlock();$('#pw').value=pw;$('#pw').dataset.fid='1';$('#lf').requestSubmit()}
   catch(x){if(!auto)err.textContent=fidName()+' hat nicht geklappt – bitte das Passwort eingeben.';else setTimeout(()=>$('#pw')&&$('#pw').focus(),50)}
-  finally{FIDBUSY=false}}
-function fidAuto(){if(!FIDAUTO||document.visibilityState!=='visible'||$('#lock').hidden||!$('#fidb'))return;FIDAUTO=false;fidTry(true)}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('#fidb')&&!$('#lock').hidden){FIDAUTO=true;setTimeout(fidAuto,250)}});
+  finally{FIDBUSY=false;FIDLAST=Date.now()}}
+function fidAuto(){if(!FIDAUTO||document.visibilityState!=='visible'||!document.hasFocus()||$('#lock').hidden||!$('#fidb'))return;FIDAUTO=false;fidTry(true)}
+window.addEventListener('focus',()=>{if($('#fidb')&&!$('#lock').hidden&&!FIDBUSY&&Date.now()-FIDLAST>4000){FIDAUTO=true;setTimeout(fidAuto,250)}});
 function enterApp(){FIDAUTO=true;$('#lock').hidden=true;$('#lock').innerHTML='';$('#app').hidden=false;state.weekStart=mondayOf(T());if(!CLOUD&&SERVED&&DB.settings.cloud){CLOUD=Object.assign({ver:0},DB.settings.cloud);clSave()}setSaveStat('');render();setTimeout(clPull,1500);resetIdle();try{startPull();ghExpWarn()}catch(e){}}
 let idleT=null;
 function resetIdle(){clearTimeout(idleT);if(!DB)return;const m=+DB.settings.autolockMin||0;if(m>0)idleT=setTimeout(async()=>{await autoBackup('lock');if(dirty)await doSave();showLock('Automatisch gesperrt.')},m*60000)}
