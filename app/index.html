@@ -421,7 +421,7 @@ const SELF_HTML=(()=>{try{return '<!DOCTYPE html>\n'+document.documentElement.ou
    ========================================================= */
 const LS_KEY='repas.vault.v1';
 try{if(!localStorage.getItem(LS_KEY)&&localStorage.getItem('nachhilfe.vault.v1'))localStorage.setItem(LS_KEY,localStorage.getItem('nachhilfe.vault.v1'))}catch(e){}
-const APP_VERSION='2.0.7';
+const APP_VERSION='2.0.8';
 let DB=null,KEY=null,SALT=null;
 const state={sel:'heute',view:'schueler',id:null,weekStart:null,filters:{},msg:{},showInactive:false,studentTab:'protokoll',setTab:'allgemein'};
 
@@ -1355,8 +1355,7 @@ function abItem(s,a,indent,famDrag,famFirst){const on=state.sel===s.id;const b=b
   const bits=[];if(single&&(b.st.cls==='red'||b.st.cls==='amber'))bits.push(`<span style="color:var(--${b.st.cls==='red'?'red':'amber'})">${fp}${esc(b.st.text)}</span>`);
   else if(single&&a.model==='paket'&&b.credit>0)bits.push(`<span style="color:var(--green)">${fp}Paket: ${b.credit} von ${pkgSize()} Std.</span>`);
   else if(single&&b.saldo>0)bits.push(`<span style="color:var(--green)">${fp}${eur(b.saldo).replace(',00','')} im Voraus</span>`);
-  const nx=lessonsOf(s.id).filter(l=>l.date>T()&&counts(l)).sort(sortL)[0];const oc=occurrences(addDays(T(),1),addDays(T(),13)).find(o=>o.students.some(x=>x.id===s.id));
-  const nd=[nx&&nx.date,oc&&oc.date].filter(Boolean).sort()[0];
+  const nd=(nextLessonOf(s,dueProto(s))||{}).date; // gleiche Berechnung wie „Nächste Stunde“ im Schülerblatt
   if(s.examDate&&s.examDate>=T()){const e=examInfo(s);if(e&&!e.past)bits.push(`${esc(s.goal||'Prüfung')} in ${e.days<14?e.days+' T.':e.weeks+' Wo.'}`)}
   if(!bits.length&&nd)bits.push('nächste: '+fmtDS(nd));
   return `<div class="it ${on?'on':''} ${indent?'ind':''}" data-act="sel" data-s="${s.id}" ${famDrag?`draggable="true" data-fsid="${s.id}" data-faid="${a.id}" title="Ziehen, um die Reihenfolge in der Familie zu ändern"`:''}><span class="dot" style="background:${colorOf(a.id)};margin-top:6px"></span><div class="grow"><div class="nm">${esc(s.name)}</div><div class="sub">${bits.join(' · ')||esc([s.subject,s.level].filter(Boolean).join(' '))}</div></div></div>`}
